@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Titernik Accessorize – Silver Jewelry & Gifts in Yerevan</title>
 <meta name="description" content="Silver jewelry, earrings, bracelets, watches and gifts in the heart of Yerevan.">
 
@@ -41,6 +41,7 @@
    2. BASE
    ===================================================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   background: #fff;
@@ -70,6 +71,65 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
 .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255, 10, 84, .3); background: var(--wild-strawberry); }
 .btn-outline { border-color: var(--ink); color: var(--ink); }
 .btn-outline:hover { background: var(--ink); color: #fff; }
+
+/* =====================================================
+   2b. BUTTERFLY CURSOR (pure CSS: SVG drawn inline as the cursor image)
+   Normal: soft pink butterfly. Over links, buttons and cards: a brighter fuchsia one.
+   ===================================================== */
+html, body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 32 32'%3E%3Cpath d='M16 16C12 4 3 4 3 11c0 5 6 7 13 5z' fill='%23ff5c8a'/%3E%3Cpath d='M16 16C20 4 29 4 29 11c0 5-6 7-13 5z' fill='%23ff5c8a'/%3E%3Cpath d='M16 17C9 17 6 24 10 27c4 2 6-4 6-10z' fill='%23ff99ac'/%3E%3Cpath d='M16 17c7 0 10 7 6 10-4 2-6-4-6-10z' fill='%23ff99ac'/%3E%3Cpath d='M16 9l-3-5M16 9l3-5' stroke='%233a0f1d' fill='none' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='15' y='9' width='2' height='15' rx='1' fill='%233a0f1d'/%3E%3C/svg%3E") 15 15, auto;
+}
+a, .btn, .card, .card3d {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 32 32'%3E%3Cpath d='M16 16C12 4 3 4 3 11c0 5 6 7 13 5z' fill='%23ff0a54'/%3E%3Cpath d='M16 16C20 4 29 4 29 11c0 5-6 7-13 5z' fill='%23ff0a54'/%3E%3Cpath d='M16 17C9 17 6 24 10 27c4 2 6-4 6-10z' fill='%23ff477e'/%3E%3Cpath d='M16 17c7 0 10 7 6 10-4 2-6-4-6-10z' fill='%23ff477e'/%3E%3Cpath d='M16 9l-3-5M16 9l3-5' stroke='%233a0f1d' fill='none' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='15' y='9' width='2' height='15' rx='1' fill='%233a0f1d'/%3E%3C/svg%3E") 17 17, pointer;
+}
+
+/* =====================================================
+   2c. OPENING INTRO: butterflies fly around, then land on the name
+   Timeline (pure CSS): 0-2.5s butterflies wander, 2.3s the name fades in,
+   ~4.4-4.9s butterflies land, 5.8s the intro fades out and the site is revealed.
+   ===================================================== */
+.intro {
+  position: fixed; inset: 0; z-index: 9000;
+  display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(60% 60% at 50% 45%, var(--soft-blush), var(--cotton-rose));
+  animation: introOut .8s ease 5.8s forwards;
+}
+@keyframes introOut { to { opacity: 0; visibility: hidden; } }
+.word {
+  position: relative; display: inline-block;
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(2.4rem, 10.5vw, 6.2rem); line-height: 1.1; text-align: center;
+  padding: .3em .1em 0;
+  background: linear-gradient(90deg, var(--hot-fuchsia), var(--bubblegum-pink));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: wordIn 1.2s ease 2.3s both;
+}
+@keyframes wordIn { from { opacity: 0; letter-spacing: .18em; filter: blur(8px); } to { opacity: 1; letter-spacing: .01em; filter: none; } }
+/* each butterfly: landing spot on the text (--lx,--ly), flight path points (--sx..--y3) */
+.ib {
+  position: absolute; left: var(--lx); top: var(--ly);
+  width: .4em; height: .4em; margin-left: -.2em;
+  -webkit-text-fill-color: initial;
+  animation: fly 4.4s ease-in-out var(--d) both;
+}
+.ib svg { display: block; width: 100%; height: 100%; }
+.ib .u { fill: var(--w1); }
+.ib .d { fill: var(--w2); }
+/* wings flap fast while flying, then slowly once landed */
+.ib .wl, .ib .wr {
+  transform-origin: 16px 16px; transform-box: view-box;
+  animation: flap .22s ease-in-out var(--d) 20 alternate, flapslow 1s ease-in-out calc(4.4s + var(--d)) infinite alternate;
+}
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.2); } }
+@keyframes flapslow { from { transform: scaleX(1); } to { transform: scaleX(.55); } }
+@keyframes fly {
+  0%   { transform: translate(var(--sx), var(--sy)) rotate(var(--r0)); }
+  18%  { transform: translate(var(--x1), var(--y1)) rotate(var(--r1)); }
+  36%  { transform: translate(var(--x2), var(--y2)) rotate(var(--r2)); }
+  58%  { transform: translate(var(--x3), var(--y3)) rotate(var(--r3)); }
+  100% { transform: translate(0, 0) rotate(var(--rf)); }
+}
 
 /* =====================================================
    3. NAVIGATION (sticky)
@@ -137,8 +197,6 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
   animation: fall var(--d) linear var(--l) infinite;
 }
 .rain .p::before { content: ""; display: block; width: 100%; height: 100%; }
-
-/* fall: fade in at the top, fade out at the bottom */
 @keyframes fall {
   0%   { transform: translateY(-10px); opacity: 0; }
   8%   { opacity: 1; }
@@ -154,7 +212,6 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
     100% { transform: translateY(100cqh); opacity: 0; }
   }
 }
-
 /* stars: four-pointed, twinkling and shimmering with a soft glow */
 .rain .s { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px var(--hot-fuchsia)); }
 .rain .s::before {
@@ -163,10 +220,9 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
   animation: twinkle 1.3s ease-in-out calc(var(--l) * .4) infinite alternate;
 }
 @keyframes twinkle {
-  from { transform: scale(.35) rotate(0deg);  opacity: .35; }
+  from { transform: scale(.35) rotate(0deg);   opacity: .35; }
   to   { transform: scale(1.25) rotate(45deg); opacity: 1; }
 }
-
 /* petals: swaying side to side while turning */
 .rain .f::before {
   height: calc(var(--s) * 1.3);
@@ -225,6 +281,50 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 
 /* =====================================================
+   6b. GALLERY: 3D circle carousel (pure CSS)
+   ===================================================== */
+.gallery { overflow: hidden; }
+.gallery header { text-align: center; max-width: 32rem; margin: 0 auto 2rem; }
+.gallery header p { color: var(--muted); margin-top: .8rem; }
+/* scene = the camera: gives the 3D depth */
+.scene { --w: clamp(110px, 26vw, 190px); --r: calc(var(--w) * 1.35); height: calc(var(--w) * 1.55); perspective: 1100px; display: grid; place-items: center; }
+/* ring3d = the turntable that spins all cards together */
+.ring3d { position: relative; width: var(--w); aspect-ratio: 3/4; transform-style: preserve-3d; animation: turn 26s linear 1.8s infinite; }
+.scene:hover .ring3d { animation-play-state: paused; }
+/* each card is placed on the circle: rotated by its index, then pushed outward */
+.card3d {
+  position: absolute; inset: 0; border-radius: 1rem; overflow: hidden;
+  display: grid; place-items: center;
+  transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--r));
+  box-shadow: 0 10px 30px rgba(58, 15, 29, .25);
+  transition: filter .3s;
+  animation: openup 1.8s cubic-bezier(.2, .7, .2, 1) both;
+}
+.card3d:hover { filter: brightness(1.08) saturate(1.1); }
+.card3d img { width: 100%; height: 100%; object-fit: cover; }
+.card3d i {
+  width: 52%; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(#fff, var(--bubblegum-tint), #fff, var(--bubblegum-tint), #fff);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+}
+.card3d:nth-child(5n+1) { background: linear-gradient(160deg, var(--cotton-rose), var(--petal-rouge)); }
+.card3d:nth-child(5n+2) { background: linear-gradient(160deg, var(--soft-blush), var(--cotton-candy)); }
+.card3d:nth-child(5n+3) { background: linear-gradient(160deg, var(--cherry-blossom), var(--hot-fuchsia)); }
+.card3d:nth-child(5n+4) { background: linear-gradient(160deg, var(--pastel-pink), var(--wild-strawberry)); }
+.card3d:nth-child(5n)   { background: linear-gradient(160deg, var(--cotton-candy), var(--bubblegum-pink)); }
+@keyframes turn {
+  from { transform: translateZ(calc(var(--r) * -1)) rotateY(0deg); }
+  to   { transform: translateZ(calc(var(--r) * -1)) rotateY(-360deg); }
+}
+/* the opening: cards start stacked in the middle, then fan out into the circle */
+@keyframes openup { from { transform: rotateY(0deg) translateZ(0); opacity: 0; } 30% { opacity: 1; } }
+/* where supported, the opening plays as the gallery scrolls into view */
+@supports (animation-timeline: view()) {
+  .card3d { animation: openup linear both; animation-timeline: view(); animation-range: entry 5% entry 95%; }
+}
+
+/* =====================================================
    7. CONTACT
    ===================================================== */
 .contact { background: var(--ink); color: var(--soft-blush); }
@@ -244,14 +344,26 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
 footer { background: #2a0b15; color: var(--cotton-candy); padding: 2rem 0; font-size: .88rem; }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
 
-/* Respect visitors who prefer less motion (the rain is hidden entirely) */
+/* Respect visitors who prefer less motion: no intro, no rain, no animation */
 @media (prefers-reduced-motion: reduce) {
-  .rain { display: none; }
+  .intro, .rain { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
+
+<!-- ============ OPENING INTRO: butterflies fly, then land on the name; fades away by itself ============ -->
+<div class="intro" aria-hidden="true">
+  <div class="word">Titernik Accessorize
+    <span class="ib" style="--lx:4%;--ly:-.3em;--sx:-55vw;--sy:-30vh;--x1:-25vw;--y1:-22vh;--x2:20vw;--y2:-30vh;--x3:30vw;--y3:12vh;--r0:30deg;--r1:-40deg;--r2:70deg;--r3:150deg;--rf:-14deg;--d:0s;--w1:#ff0a54;--w2:#ff477e"><svg viewBox="0 0 32 32"><g class="wl"><path class="u" d="M16 16C12 4 3 4 3 11c0 5 6 7 13 5z"/><path class="d" d="M16 17C9 17 6 24 10 27c4 2 6-4 6-10z"/></g><g class="wr"><path class="u" d="M16 16C20 4 29 4 29 11c0 5-6 7-13 5z"/><path class="d" d="M16 17c7 0 10 7 6 10-4 2-6-4-6-10z"/></g><path d="M16 9l-3-5M16 9l3-5" stroke="#3a0f1d" fill="none" stroke-width="1.2" stroke-linecap="round"/><rect x="15" y="9" width="2" height="15" rx="1" fill="#3a0f1d"/></svg></span>
+    <span class="ib" style="--lx:22%;--ly:-.16em;--sx:50vw;--sy:-35vh;--x1:30vw;--y1:20vh;--x2:-20vw;--y2:25vh;--x3:-30vw;--y3:-14vh;--r0:-30deg;--r1:60deg;--r2:-70deg;--r3:-120deg;--rf:10deg;--d:.1s;--w1:#ff5c8a;--w2:#ff99ac"><svg viewBox="0 0 32 32"><g class="wl"><path class="u" d="M16 16C12 4 3 4 3 11c0 5 6 7 13 5z"/><path class="d" d="M16 17C9 17 6 24 10 27c4 2 6-4 6-10z"/></g><g class="wr"><path class="u" d="M16 16C20 4 29 4 29 11c0 5-6 7-13 5z"/><path class="d" d="M16 17c7 0 10 7 6 10-4 2-6-4-6-10z"/></g><path d="M16 9l-3-5M16 9l3-5" stroke="#3a0f1d" fill="none" stroke-width="1.2" stroke-linecap="round"/><rect x="15" y="9" width="2" height="15" rx="1" fill="#3a0f1d"/></svg></span>
+    <span class="ib" style="--lx:41%;--ly:-.32em;--sx:-10vw;--sy:60vh;--x1:-35vw;--y1:30vh;--x2:-15vw;--y2:-35vh;--x3:25vw;--y3:-25vh;--r0:0deg;--r1:-80deg;--r2:40deg;--r3:110deg;--rf:-6deg;--d:.2s;--w1:#ff477e;--w2:#ff7096"><svg viewBox="0 0 32 32"><g class="wl"><path class="u" d="M16 16C12 4 3 4 3 11c0 5 6 7 13 5z"/><path class="d" d="M16 17C9 17 6 24 10 27c4 2 6-4 6-10z"/></g><g class="wr"><path class="u" d="M16 16C20 4 29 4 29 11c0 5-6 7-13 5z"/><path class="d" d="M16 17c7 0 10 7 6 10-4 2-6-4-6-10z"/></g><path d="M16 9l-3-5M16 9l3-5" stroke="#3a0f1d" fill="none" stroke-width="1.2" stroke-linecap="round"/><rect x="15" y="9" width="2" height="15" rx="1" fill="#3a0f1d"/></svg></span>
+    <span class="ib" style="--lx:60%;--ly:-.14em;--sx:60vw;--sy:40vh;--x1:35vw;--y1:-20vh;--x2:-25vw;--y2:-28vh;--x3:-35vw;--y3:18vh;--r0:-20deg;--r1:50deg;--r2:-60deg;--r3:-150deg;--rf:14deg;--d:.3s;--w1:#ff0a54;--w2:#ff85a1"><svg viewBox="0 0 32 32"><g class="wl"><path class="u" d="M16 16C12 4 3 4 3 11c0 5 6 7 13 5z"/><path class="d" d="M16 17C9 17 6 24 10 27c4 2 6-4 6-10z"/></g><g class="wr"><path class="u" d="M16 16C20 4 29 4 29 11c0 5-6 7-13 5z"/><path class="d" d="M16 17c7 0 10 7 6 10-4 2-6-4-6-10z"/></g><path d="M16 9l-3-5M16 9l3-5" stroke="#3a0f1d" fill="none" stroke-width="1.2" stroke-linecap="round"/><rect x="15" y="9" width="2" height="15" rx="1" fill="#3a0f1d"/></svg></span>
+    <span class="ib" style="--lx:79%;--ly:-.3em;--sx:-60vw;--sy:30vh;--x1:-30vw;--y1:15vh;--x2:25vw;--y2:30vh;--x3:35vw;--y3:-20vh;--r0:40deg;--r1:-30deg;--r2:80deg;--r3:160deg;--rf:-10deg;--d:.4s;--w1:#ff5c8a;--w2:#ff477e"><svg viewBox="0 0 32 32"><g class="wl"><path class="u" d="M16 16C12 4 3 4 3 11c0 5 6 7 13 5z"/><path class="d" d="M16 17C9 17 6 24 10 27c4 2 6-4 6-10z"/></g><g class="wr"><path class="u" d="M16 16C20 4 29 4 29 11c0 5-6 7-13 5z"/><path class="d" d="M16 17c7 0 10 7 6 10-4 2-6-4-6-10z"/></g><path d="M16 9l-3-5M16 9l3-5" stroke="#3a0f1d" fill="none" stroke-width="1.2" stroke-linecap="round"/><rect x="15" y="9" width="2" height="15" rx="1" fill="#3a0f1d"/></svg></span>
+    <span class="ib" style="--lx:96%;--ly:-.12em;--sx:20vw;--sy:-50vh;--x1:-35vw;--y1:-10vh;--x2:-30vw;--y2:30vh;--x3:15vw;--y3:30vh;--r0:10deg;--r1:-60deg;--r2:-130deg;--r3:60deg;--rf:16deg;--d:.5s;--w1:#ff0a54;--w2:#ff99ac"><svg viewBox="0 0 32 32"><g class="wl"><path class="u" d="M16 16C12 4 3 4 3 11c0 5 6 7 13 5z"/><path class="d" d="M16 17C9 17 6 24 10 27c4 2 6-4 6-10z"/></g><g class="wr"><path class="u" d="M16 16C20 4 29 4 29 11c0 5-6 7-13 5z"/><path class="d" d="M16 17c7 0 10 7 6 10-4 2-6-4-6-10z"/></g><path d="M16 9l-3-5M16 9l3-5" stroke="#3a0f1d" fill="none" stroke-width="1.2" stroke-linecap="round"/><rect x="15" y="9" width="2" height="15" rx="1" fill="#3a0f1d"/></svg></span>
+  </div>
+</div>
 
 <!-- ============ NAVIGATION ============ -->
 <nav class="nav">
@@ -260,6 +372,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#features">Why us</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a class="btn btn-primary" href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -357,6 +470,29 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <h3>Central location</h3>
         <p>Find us on Tumanyan Street, a short walk from Republic Square.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3b. GALLERY: 3D circle carousel ============ -->
+<!-- To use real photos, replace each <i></i> with <img src="photo.jpg" alt="..."> -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <header>
+      <h2>Gallery</h2>
+      <p>Watch the photos open into a circle. Hover to pause.</p>
+    </header>
+    <div class="scene">
+      <div class="ring3d">
+        <div class="card3d" style="--i:0"><i></i></div>
+        <div class="card3d" style="--i:1"><i></i></div>
+        <div class="card3d" style="--i:2"><i></i></div>
+        <div class="card3d" style="--i:3"><i></i></div>
+        <div class="card3d" style="--i:4"><i></i></div>
+        <div class="card3d" style="--i:5"><i></i></div>
+        <div class="card3d" style="--i:6"><i></i></div>
+        <div class="card3d" style="--i:7"><i></i></div>
+      </div>
     </div>
   </div>
 </section>

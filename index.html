@@ -93,12 +93,13 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
    4. HERO
    ===================================================== */
 .hero {
+  position: relative;               /* the falling layer is positioned inside the hero */
   background:
     radial-gradient(50% 60% at 85% 30%, var(--cotton-rose), transparent 70%),
     var(--soft-blush);
   overflow: hidden;
 }
-.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
 .hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; }
 .hero p { max-width: 29rem; margin: 1.5rem 0 2.2rem; color: var(--muted); font-size: 1.1rem; animation: rise 1s .15s cubic-bezier(.2, .7, .2, 1) both; }
 .actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: rise 1s .3s cubic-bezier(.2, .7, .2, 1) both; }
@@ -123,6 +124,63 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
   .art { order: -1; }
   .ring { width: min(55vw, 220px); }
 }
+
+/* =====================================================
+   4b. FALLING STARS & PETALS (pure CSS)
+   A layer that fills the hero. Particles start at its top edge,
+   right under the menu bar, and fall to the bottom of the hero.
+   ===================================================== */
+.rain { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; container-type: size; }
+.rain .p {
+  position: absolute; top: 0; left: var(--x);
+  width: var(--s); height: var(--s);
+  animation: fall var(--d) linear var(--l) infinite;
+}
+.rain .p::before { content: ""; display: block; width: 100%; height: 100%; }
+
+/* fall: fade in at the top, fade out at the bottom */
+@keyframes fall {
+  0%   { transform: translateY(-10px); opacity: 0; }
+  8%   { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+/* where supported, fall exactly the height of the hero */
+@supports (height: 1cqh) {
+  @keyframes fall {
+    0%   { transform: translateY(-10px); opacity: 0; }
+    8%   { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { transform: translateY(100cqh); opacity: 0; }
+  }
+}
+
+/* stars: four-pointed, twinkling and shimmering with a soft glow */
+.rain .s { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px var(--hot-fuchsia)); }
+.rain .s::before {
+  background: var(--bubblegum-tint);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: twinkle 1.3s ease-in-out calc(var(--l) * .4) infinite alternate;
+}
+@keyframes twinkle {
+  from { transform: scale(.35) rotate(0deg);  opacity: .35; }
+  to   { transform: scale(1.25) rotate(45deg); opacity: 1; }
+}
+
+/* petals: swaying side to side while turning */
+.rain .f::before {
+  height: calc(var(--s) * 1.3);
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, var(--wild-strawberry), var(--cotton-candy));
+  animation: sway 3.2s ease-in-out calc(var(--l) * .3) infinite alternate;
+}
+.rain .f:nth-child(3n)::before   { background: linear-gradient(135deg, var(--bubblegum-pink), var(--petal-rouge)); }
+.rain .f:nth-child(3n+1)::before { background: linear-gradient(135deg, var(--hot-fuchsia), var(--bubblegum-tint)); }
+@keyframes sway {
+  from { transform: translateX(-16px) rotate(-35deg); }
+  to   { transform: translateX(16px)  rotate(55deg); }
+}
+@media (max-width: 600px) { .rain .p:nth-child(n+11) { display: none; } } /* fewer on phones */
 
 /* =====================================================
    5. ABOUT
@@ -186,8 +244,9 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
 footer { background: #2a0b15; color: var(--cotton-candy); padding: 2rem 0; font-size: .88rem; }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
 
-/* Respect visitors who prefer less motion */
+/* Respect visitors who prefer less motion (the rain is hidden entirely) */
 @media (prefers-reduced-motion: reduce) {
+  .rain { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
@@ -208,6 +267,29 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
 <!-- ============ 1. HERO ============ -->
 <header class="hero" id="top">
+
+  <!-- Falling stars (.s) and petals (.f). Per particle: --x position, --s size, --d fall time, --l start offset -->
+  <div class="rain" aria-hidden="true">
+    <span class="p s" style="--x:4%;--s:10px;--d:12s;--l:-2s"></span>
+    <span class="p f" style="--x:12%;--s:14px;--d:14s;--l:-6s"></span>
+    <span class="p f" style="--x:20%;--s:12px;--d:11s;--l:-1s"></span>
+    <span class="p s" style="--x:28%;--s:8px;--d:13s;--l:-8s"></span>
+    <span class="p f" style="--x:36%;--s:16px;--d:15s;--l:-4s"></span>
+    <span class="p s" style="--x:44%;--s:11px;--d:10s;--l:-5s"></span>
+    <span class="p f" style="--x:52%;--s:13px;--d:12s;--l:-9s"></span>
+    <span class="p s" style="--x:58%;--s:9px;--d:14s;--l:-3s"></span>
+    <span class="p f" style="--x:64%;--s:15px;--d:13s;--l:-7s"></span>
+    <span class="p s" style="--x:70%;--s:12px;--d:11s;--l:-10s"></span>
+    <span class="p f" style="--x:76%;--s:12px;--d:16s;--l:-2s"></span>
+    <span class="p s" style="--x:82%;--s:10px;--d:12s;--l:-6s"></span>
+    <span class="p f" style="--x:88%;--s:14px;--d:11s;--l:-8s"></span>
+    <span class="p s" style="--x:94%;--s:8px;--d:14s;--l:-1s"></span>
+    <span class="p f" style="--x:48%;--s:11px;--d:17s;--l:-12s"></span>
+    <span class="p s" style="--x:68%;--s:13px;--d:15s;--l:-11s"></span>
+    <span class="p f" style="--x:92%;--s:16px;--d:13s;--l:-5s"></span>
+    <span class="p f" style="--x:24%;--s:13px;--d:18s;--l:-14s"></span>
+  </div>
+
   <div class="wrap">
     <div>
       <h1>Silver jewelry for every day and every gift.</h1>

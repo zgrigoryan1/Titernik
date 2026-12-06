@@ -132,19 +132,21 @@ a, .btn, .card, .card3d {
 }
 
 /* =====================================================
-   3. NAVIGATION (sticky)
+   3. NAVIGATION (sticky, pink hue)
    ===================================================== */
 .nav {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(255, 255, 255, .88);
+  /* pink hue: cotton rose fading into cherry blossom */
+  background: linear-gradient(90deg, rgba(247, 202, 208, .92), rgba(251, 177, 189, .9));
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--soft-blush);
+  border-bottom: 1px solid var(--cotton-candy);
+  box-shadow: 0 4px 20px rgba(255, 71, 126, .12);
 }
 .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 4.2rem; }
-.logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; letter-spacing: .02em; }
+.logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 .nav ul { display: flex; align-items: center; gap: 2rem; list-style: none; padding: 0; font-size: .92rem; font-weight: 500; }
-.nav ul a { color: var(--muted); transition: color .3s; }
-.nav ul a:hover { color: var(--hot-fuchsia); }
+.nav ul a { color: var(--ink); transition: color .3s; }
+.nav ul a:hover { color: var(--accent-deep); }
 .nav .btn { padding: .55rem 1.3rem; font-size: .88rem; color: #fff; }
 .nav ul a.btn:hover { color: #fff; }
 @media (max-width: 640px) { .nav ul li:not(:last-child) { display: none; } } /* phones: keep only the button */
@@ -297,10 +299,15 @@ a, .btn, .card, .card3d {
   display: grid; place-items: center;
   transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--r));
   box-shadow: 0 10px 30px rgba(58, 15, 29, .25);
-  transition: filter .3s;
+  /* smooth growing and glow when hovered */
+  transition: filter .3s, scale .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s;
   animation: openup 1.8s cubic-bezier(.2, .7, .2, 1) both;
 }
-.card3d:hover { filter: brightness(1.08) saturate(1.1); }
+.card3d:hover {
+  scale: 1.3;                                   /* the photo gets larger */
+  filter: brightness(1.08) saturate(1.1);
+  box-shadow: 0 24px 50px rgba(255, 10, 84, .35);
+}
 .card3d img { width: 100%; height: 100%; object-fit: cover; }
 .card3d i {
   width: 52%; aspect-ratio: 1; border-radius: 50%;
@@ -480,7 +487,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   <div class="wrap">
     <header>
       <h2>Gallery</h2>
-      <p>Watch the photos open into a circle. Hover to pause.</p>
+      <p>Watch the photos open into a circle. Hover to pause and enlarge.</p>
     </header>
     <div class="scene">
       <div class="ring3d">

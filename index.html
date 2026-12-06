@@ -9,11 +9,11 @@
 <!-- Google Fonts: Cormorant Garamond (headings) + Manrope (body) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 /* =====================================================
-   1. DESIGN TOKENS: pink palette, fonts, spacing
+   1. DESIGN TOKENS
    ===================================================== */
 :root {
   --hot-fuchsia: #ff0a54ff;
@@ -81,8 +81,7 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
   height: 40px;
   pointer-events: none;
   z-index: 9999;
-  /* Smooth transition for scale changes when hovering */
-  transition: transform 0.25s cubic-bezier(.2, .7, .2, 1), opacity 0.2s ease;
+  transition: opacity 0.2s ease;
   will-change: transform, left, top;
 }
 
@@ -113,13 +112,12 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
   100% { transform: rotateY(70deg) scaleX(0.4); }
 }
 
-/* Hide default cursor on interactive elements */
 a, .btn, .card, .card3d {
   cursor: none;
 }
 
 /* =====================================================
-   2c. OPENING INTRO: butterflies fly around, then land on the name
+   2c. OPENING INTRO
    ===================================================== */
 .intro {
   position: fixed; inset: 0; z-index: 9000;
@@ -306,13 +304,71 @@ a, .btn, .card, .card3d {
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 
 /* =====================================================
-   6b. GALLERY
+   6b. GALLERY — carousel with quote below
    ===================================================== */
 .gallery { overflow: hidden; }
-.gallery header { text-align: center; max-width: 32rem; margin: 0 auto 2rem; }
+.gallery header { text-align: center; max-width: 36rem; margin: 0 auto 2.5rem; }
 .gallery header p { color: var(--muted); margin-top: .8rem; }
-.scene { --w: clamp(110px, 26vw, 190px); --r: calc(var(--w) * 1.35); height: calc(var(--w) * 1.55); perspective: 1100px; display: grid; place-items: center; }
-.ring3d { position: relative; width: var(--w); aspect-ratio: 3/4; transform-style: preserve-3d; animation: turn 26s linear 1.8s infinite; }
+
+/* Scene = the camera. Wider radius for a more spread carousel. */
+.scene {
+  --w: clamp(150px, 26vw, 220px);
+  --r: calc(var(--w) * 2.4);
+  height: calc(var(--w) * 2.4);
+  perspective: 1800px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+/* Quote below the carousel */
+.scene-quote {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 0 1.5rem;
+}
+.scene-quote span {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: .01em;
+  display: inline-block;
+  max-width: 22ch;
+  color: var(--ink);
+  background: linear-gradient(135deg, #b8003f 0%, var(--hot-fuchsia) 40%, var(--wild-strawberry) 70%, #b8003f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 255, 255, .9))
+    drop-shadow(0 2px 10px rgba(255, 10, 84, .25))
+    drop-shadow(0 0 22px rgba(255, 133, 161, .35));
+  animation: quoteIn 1.6s cubic-bezier(.2, .7, .2, 1) 2.2s both, quoteBreath 4.5s ease-in-out 3.8s infinite alternate;
+}
+.scene-quote span em {
+  font-style: italic;
+  -webkit-text-fill-color: transparent;
+}
+@keyframes quoteIn {
+  from { opacity: 0; letter-spacing: .2em; filter: blur(10px) drop-shadow(0 2px 10px rgba(255, 10, 84, .25)); }
+  to   { opacity: 1; letter-spacing: .02em; filter: blur(0) drop-shadow(0 1px 0 rgba(255, 255, 255, .9)) drop-shadow(0 2px 10px rgba(255, 10, 84, .25)) drop-shadow(0 0 22px rgba(255, 133, 161, .35)); }
+}
+@keyframes quoteBreath {
+  from { transform: scale(1); }
+  to   { transform: scale(1.04); }
+}
+
+.ring3d {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 3/4;
+  transform-style: preserve-3d;
+  animation: turn 30s linear 1.8s infinite;
+  z-index: 1;
+}
 .scene:hover .ring3d { animation-play-state: paused; }
 .card3d {
   position: absolute; inset: 0; border-radius: 1rem; overflow: hidden;
@@ -327,13 +383,7 @@ a, .btn, .card, .card3d {
   filter: brightness(1.08) saturate(1.1);
   box-shadow: 0 24px 50px rgba(255, 10, 84, .35);
 }
-.card3d img { width: 100%; height: 100%; object-fit: cover; }
-.card3d i {
-  width: 52%; aspect-ratio: 1; border-radius: 50%;
-  background: conic-gradient(#fff, var(--bubblegum-tint), #fff, var(--bubblegum-tint), #fff);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
-          mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
-}
+.card3d svg { width: 100%; height: 100%; }
 .card3d:nth-child(5n+1) { background: linear-gradient(160deg, var(--cotton-rose), var(--petal-rouge)); }
 .card3d:nth-child(5n+2) { background: linear-gradient(160deg, var(--soft-blush), var(--cotton-candy)); }
 .card3d:nth-child(5n+3) { background: linear-gradient(160deg, var(--cherry-blossom), var(--hot-fuchsia)); }
@@ -346,6 +396,10 @@ a, .btn, .card, .card3d {
 @keyframes openup { from { transform: rotateY(0deg) translateZ(0); opacity: 0; } 30% { opacity: 1; } }
 @supports (animation-timeline: view()) {
   .card3d { animation: openup linear both; animation-timeline: view(); animation-range: entry 5% entry 95%; }
+}
+
+@media (max-width: 600px) {
+  .scene-quote span { font-size: 1.15rem; max-width: 18ch; }
 }
 
 /* =====================================================
@@ -379,17 +433,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <!-- Animated Butterfly Cursor -->
 <div class="butterfly-cursor" id="butterflyCursor">
   <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-    <!-- Left wing -->
     <g class="wing-left">
       <path d="M20 20C15 6 4 6 4 14c0 6 8 9 16 6z" fill="#ff5c8a"/>
       <path d="M20 21C11 21 7 29 12 33c5 3 8-5 8-12z" fill="#ff99ac"/>
     </g>
-    <!-- Right wing -->
     <g class="wing-right">
       <path d="M20 20C25 6 36 6 36 14c0 6-8 9-16 6z" fill="#ff5c8a"/>
       <path d="M20 21C29 21 33 29 28 33c-5 3-8-5-8-12z" fill="#ff99ac"/>
     </g>
-    <!-- Body -->
     <path d="M20 12l-4-6M20 12l4-6" stroke="#3a0f1d" fill="none" stroke-width="1.5" stroke-linecap="round"/>
     <rect x="19" y="12" width="2" height="18" rx="1" fill="#3a0f1d"/>
   </svg>
@@ -514,7 +565,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   </div>
 </section>
 
-<!-- ============ 3b. GALLERY ============ -->
+<!-- ============ 3b. GALLERY — carousel with quote below ============ -->
 <section class="gallery" id="gallery">
   <div class="wrap">
     <header>
@@ -523,15 +574,148 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     </header>
     <div class="scene">
       <div class="ring3d">
-        <div class="card3d" style="--i:0"><i></i></div>
-        <div class="card3d" style="--i:1"><i></i></div>
-        <div class="card3d" style="--i:2"><i></i></div>
-        <div class="card3d" style="--i:3"><i></i></div>
-        <div class="card3d" style="--i:4"><i></i></div>
-        <div class="card3d" style="--i:5"><i></i></div>
-        <div class="card3d" style="--i:6"><i></i></div>
-        <div class="card3d" style="--i:7"><i></i></div>
+        <!-- Card 1: Drop Earrings -->
+        <div class="card3d" style="--i:0">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="silver1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#c0c0c0;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="60" r="12" fill="url(#silver1)" stroke="#b0b0b0" stroke-width="2"/>
+            <path d="M100 72 Q85 100 85 140 Q85 180 100 200 Q115 180 115 140 Q115 100 100 72" fill="url(#silver1)" stroke="#a0a0a0" stroke-width="2"/>
+            <circle cx="100" cy="200" r="8" fill="url(#silver1)" stroke="#b0b0b0" stroke-width="1.5"/>
+          </svg>
+        </div>
+        
+        <!-- Card 2: Heart Bracelet -->
+        <div class="card3d" style="--i:1">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="silver2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="100" cy="130" rx="70" ry="80" fill="none" stroke="url(#silver2)" stroke-width="8"/>
+            <path d="M100 110 C95 100 85 100 85 110 C85 120 100 130 100 130 C100 130 115 120 115 110 C115 100 105 100 100 110 Z" fill="url(#silver2)" stroke="#b0b0b0" stroke-width="1.5"/>
+          </svg>
+        </div>
+        
+        <!-- Card 3: Pendant Necklace -->
+        <div class="card3d" style="--i:2">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="silver3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e0e0e0;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#c8c8c8;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <path d="M60 40 Q100 60 140 40" fill="none" stroke="url(#silver3)" stroke-width="3"/>
+            <circle cx="100" cy="100" r="15" fill="url(#silver3)" stroke="#a0a0a0" stroke-width="2"/>
+            <path d="M100 115 L100 180" stroke="url(#silver3)" stroke-width="2"/>
+            <circle cx="100" cy="190" r="20" fill="url(#silver3)" stroke="#b0b0b0" stroke-width="2"/>
+            <circle cx="100" cy="190" r="8" fill="#ff69b4" opacity="0.6"/>
+          </svg>
+        </div>
+        
+        <!-- Card 4: Watch -->
+        <div class="card3d" style="--i:3">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="silver4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect x="85" y="60" width="30" height="140" rx="8" fill="url(#silver4)" stroke="#a0a0a0" stroke-width="2"/>
+            <circle cx="100" cy="130" r="45" fill="url(#silver4)" stroke="#b0b0b0" stroke-width="3"/>
+            <circle cx="100" cy="130" r="38" fill="#f8f8f8" stroke="#c0c0c0" stroke-width="1"/>
+            <line x1="100" y1="130" x2="100" y2="105" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            <line x1="100" y1="130" x2="120" y2="130" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="100" cy="130" r="3" fill="#333"/>
+          </svg>
+        </div>
+        
+        <!-- Card 5: Ring -->
+        <div class="card3d" style="--i:4">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="silver5" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#c8c8c8;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="100" cy="130" rx="50" ry="60" fill="none" stroke="url(#silver5)" stroke-width="12"/>
+            <circle cx="100" cy="80" r="18" fill="url(#silver5)" stroke="#a0a0a0" stroke-width="2"/>
+            <path d="M92 75 L100 65 L108 75 L100 85 Z" fill="#ff69b4" opacity="0.7"/>
+          </svg>
+        </div>
+        
+        <!-- Card 6: Hoop Earrings -->
+        <div class="card3d" style="--i:5">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="silver6" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <circle cx="70" cy="130" r="45" fill="none" stroke="url(#silver6)" stroke-width="6"/>
+            <circle cx="130" cy="130" r="45" fill="none" stroke="url(#silver6)" stroke-width="6"/>
+            <circle cx="70" cy="85" r="6" fill="url(#silver6)"/>
+            <circle cx="130" cy="85" r="6" fill="url(#silver6)"/>
+          </svg>
+        </div>
+        
+        <!-- Card 7: Gift Set -->
+        <div class="card3d" style="--i:6">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="silver7" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#c8c8c8;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="90" r="25" fill="none" stroke="url(#silver7)" stroke-width="4"/>
+            <circle cx="140" cy="90" r="25" fill="none" stroke="url(#silver7)" stroke-width="4"/>
+            <ellipse cx="100" cy="170" rx="40" ry="45" fill="none" stroke="url(#silver7)" stroke-width="5"/>
+            <path d="M100 145 C95 135 85 135 85 145 C85 155 100 165 100 165 C100 165 115 155 115 145 C115 135 105 135 100 145 Z" fill="url(#silver7)" stroke="#b0b0b0" stroke-width="1"/>
+          </svg>
+        </div>
+        
+        <!-- Card 8: Ring Collection -->
+        <div class="card3d" style="--i:7">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="silver8" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="70" cy="100" rx="30" ry="35" fill="none" stroke="url(#silver8)" stroke-width="8"/>
+            <ellipse cx="130" cy="100" rx="30" ry="35" fill="none" stroke="url(#silver8)" stroke-width="8"/>
+            <ellipse cx="70" cy="180" rx="30" ry="35" fill="none" stroke="url(#silver8)" stroke-width="8"/>
+            <ellipse cx="130" cy="180" rx="30" ry="35" fill="none" stroke="url(#silver8)" stroke-width="8"/>
+            <circle cx="70" cy="70" r="8" fill="#ff69b4" opacity="0.6"/>
+            <circle cx="130" cy="150" r="8" fill="#ff69b4" opacity="0.6"/>
+          </svg>
+        </div>
       </div>
+    </div>
+    
+    <!-- Quote below the carousel -->
+    <div class="scene-quote" aria-hidden="true">
+      <span>Your beauty—<br>delicate like<br>butterfly wings</span>
     </div>
   </div>
 </section>
@@ -568,73 +752,53 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 const butterfly = document.getElementById('butterflyCursor');
 let mouseX = 0, mouseY = 0;
 let butterflyX = 0, butterflyY = 0;
-let isHovering = false;
 let currentScale = 1;
 let targetScale = 1;
 
-// Track mouse position
 document.addEventListener('mousemove', (e) => {
   mouseX = e.clientX;
   mouseY = e.clientY;
 });
 
-// Add hovering effect on interactive elements
 const interactiveElements = document.querySelectorAll('a, .btn, .card, .card3d');
 interactiveElements.forEach(el => {
   el.addEventListener('mouseenter', () => {
-    isHovering = true;
-    targetScale = 1.8; // Enlarge butterfly when hovering
+    targetScale = 1.8;
     butterfly.classList.add('hovering');
   });
   el.addEventListener('mouseleave', () => {
-    isHovering = false;
-    targetScale = 1; // Return to normal size
+    targetScale = 1;
     butterfly.classList.remove('hovering');
   });
 });
 
-// Smooth butterfly following with easing
 function animateButterfly() {
   const dx = mouseX - butterflyX;
   const dy = mouseY - butterflyY;
-  
-  // Easing factor for smooth movement
   const ease = 0.15;
-  
+
   butterflyX += dx * ease;
   butterflyY += dy * ease;
-  
-  // Smoothly interpolate scale for a nice grow/shrink effect
+
   currentScale += (targetScale - currentScale) * 0.18;
-  
-  // Position the butterfly (center it on cursor)
+
   butterfly.style.left = (butterflyX - 20) + 'px';
   butterfly.style.top = (butterflyY - 20) + 'px';
-  
-  // Calculate rotation based on movement direction
+
   let angle = 0;
   if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
     const moveAngle = Math.atan2(dy, dx) * (180 / Math.PI);
     angle = Math.max(-30, Math.min(30, moveAngle * 0.3));
   }
-  
-  // Combine rotation and scale into one transform
+
   butterfly.style.transform = `rotate(${angle}deg) scale(${currentScale})`;
-  
   requestAnimationFrame(animateButterfly);
 }
 
-// Start animation
 animateButterfly();
 
-// Hide butterfly when mouse leaves the window
-document.addEventListener('mouseleave', () => {
-  butterfly.style.opacity = '0';
-});
-
-document.addEventListener('mouseenter', () => {
-  butterfly.style.opacity = '1';
-});
+document.addEventListener('mouseleave', () => { butterfly.style.opacity = '0'; });
+document.addEventListener('mouseenter', () => { butterfly.style.opacity = '1'; });
 </script>
 
 </body>

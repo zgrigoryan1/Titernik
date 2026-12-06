@@ -176,263 +176,24 @@ a, .btn, .card, .card3d { cursor: none; }
 .hero p { max-width: 29rem; margin: 1.5rem 0 2.2rem; color: var(--muted); font-size: 1.1rem; animation: rise 1s .15s cubic-bezier(.2, .7, .2, 1) both; }
 .actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: rise 1s .3s cubic-bezier(.2, .7, .2, 1) both; }
 
-/* ===== PREMIUM PINK TITERNIK WORDMARK ===== */
-.art { display: grid; place-items: center; perspective: 1200px; }
-
-.hero-wordmark {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .3em;
-  font-family: var(--serif);
-  font-weight: 700;
-  font-style: italic;
-  font-size: clamp(3.2rem, 11vw, 9rem);
-  line-height: 1;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  user-select: none;
-  padding: .1em .05em;
-  transition: transform .25s ease-out;
-  will-change: transform;
+.art { display: grid; place-items: center; }
+.ring {
+  width: min(70vw, 360px); aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--hot-fuchsia), var(--cotton-candy), var(--soft-blush), var(--bubblegum-tint), var(--wild-strawberry), var(--cherry-blossom), var(--hot-fuchsia));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 30px), #000 calc(100% - 29px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 30px), #000 calc(100% - 29px));
+  animation: spin 30s linear infinite;
+  filter: drop-shadow(0 20px 40px rgba(255, 10, 84, .25));
 }
-
-.hero-wordmark::before,
-.hero-wordmark::after {
-  content: "";
-  display: block;
-  width: clamp(30px, 8vw, 80px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--hot-fuchsia), transparent);
-  flex-shrink: 0;
-  opacity: 0;
-  animation: lineReveal 1.2s cubic-bezier(.2, .7, .2, 1) 1.2s forwards;
-}
-.hero-wordmark::before { animation-delay: 1.2s; }
-.hero-wordmark::after  { animation-delay: 1.4s; }
-@keyframes lineReveal {
-  from { opacity: 0; transform: scaleX(0); }
-  to   { opacity: 1; transform: scaleX(1); }
-}
-
-/* Each letter - PINK gradient */
-.hero-wordmark .letter {
-  display: inline-block;
-  background: linear-gradient(
-    135deg,
-    var(--hot-fuchsia) 0%,
-    var(--wild-strawberry) 20%,
-    var(--bubblegum-pink) 40%,
-    #ffe0e8 50%,
-    var(--bubblegum-pink) 60%,
-    var(--wild-strawberry) 80%,
-    var(--hot-fuchsia) 100%
-  );
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter:
-    drop-shadow(0 2px 0 rgba(255, 10, 84, .35))
-    drop-shadow(0 6px 18px rgba(255, 10, 84, .22));
-  opacity: 0;
-  transform: translateY(40px) rotateX(60deg);
-  animation:
-    letterIn 1s cubic-bezier(.2, .7, .2, 1) forwards,
-    shimmer 5s ease-in-out infinite,
-    breathe 4s ease-in-out infinite;
-  animation-delay:
-    calc(var(--n) * .12s + .6s),
-    calc(var(--n) * .12s + 1.8s),
-    calc(var(--n) * .12s + 1.8s);
-}
-
-@keyframes letterIn {
-  0%   { opacity: 0; transform: translateY(40px) rotateX(60deg) scale(.8); filter: blur(8px) drop-shadow(0 2px 0 rgba(255, 10, 84, .35)); }
-  60%  { opacity: 1; transform: translateY(-6px) rotateX(-8deg) scale(1.04); filter: blur(0) drop-shadow(0 2px 0 rgba(255, 10, 84, .35)); }
-  100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); filter: blur(0) drop-shadow(0 2px 0 rgba(255, 10, 84, .35)) drop-shadow(0 6px 18px rgba(255, 10, 84, .22)); }
-}
-@keyframes shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50%      { background-position: 100% 50%; }
-}
-@keyframes breathe {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-4px); }
-}
-
-.sparkle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, var(--bubblegum-tint) 60%, transparent 100%);
-  box-shadow: 0 0 6px var(--bubblegum-tint), 0 0 12px var(--wild-strawberry);
-  opacity: 0;
-  animation: sparkle 2.4s ease-in-out infinite;
-}
-.sparkle.s1 { top: 10%; left: 8%;  animation-delay: 1.6s; }
-.sparkle.s2 { top: 20%; right: 10%; animation-delay: 2.0s; }
-.sparkle.s3 { bottom: 15%; left: 12%; animation-delay: 2.4s; }
-.sparkle.s4 { bottom: 25%; right: 8%; animation-delay: 2.8s; }
-.sparkle.s5 { top: 50%; left: 2%;  animation-delay: 3.2s; width: 3px; height: 3px; }
-.sparkle.s6 { top: 40%; right: 2%; animation-delay: 3.6s; width: 3px; height: 3px; }
-
-@keyframes sparkle {
-  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
-  50%      { opacity: 1; transform: scale(1.2) rotate(180deg); }
-}
-
-.hero-wordmark .glow {
-  position: absolute;
-  inset: 10% -10%;
-  background: radial-gradient(ellipse at center, rgba(255, 10, 84, .22) 0%, transparent 60%);
-  filter: blur(30px);
-  z-index: -1;
-  opacity: 0;
-  animation: glowIn 2s ease-out 1s forwards, glowPulse 4s ease-in-out 3s infinite alternate;
-}
-@keyframes glowIn { to { opacity: 1; } }
-@keyframes glowPulse {
-  from { opacity: .6; transform: scale(1); }
-  to   { opacity: 1; transform: scale(1.08); }
-}
-
-/* ===== FLYING BUTTERFLY LANDING ON K ===== */
-.flying-butterfly {
-  position: absolute;
-  width: clamp(40px, 7vw, 70px);
-  height: clamp(40px, 7vw, 70px);
-  pointer-events: none;
-  z-index: 5;
-  opacity: 0;
-  /* Start off-screen top-right, then fly in and land on K (last letter) */
-  top: -20%;
-  right: -15%;
-  left: auto;
-  animation:
-    butterflyFlightToK 4.8s cubic-bezier(.25, .46, .45, .94) 2s forwards,
-    butterflyWingFlap .25s ease-in-out 2s infinite alternate;
-  filter: drop-shadow(0 4px 8px rgba(255, 10, 84, .3));
-}
-
-/* Flight path: swoop in from top-right, flutter across, land on K */
-@keyframes butterflyFlightToK {
-  0% {
-    opacity: 0;
-    top: -15%;
-    right: -15%;
-    left: auto;
-    transform: rotate(20deg) scale(0.3);
-  }
-  8% {
-    opacity: 1;
-    top: 5%;
-    right: 5%;
-    left: auto;
-    transform: rotate(-15deg) scale(0.6);
-  }
-  20% {
-    top: -5%;
-    right: 10%;
-    left: auto;
-    transform: rotate(10deg) scale(0.9);
-  }
-  35% {
-    top: 10%;
-    right: 15%;
-    left: auto;
-    transform: rotate(-20deg) scale(1);
-  }
-  50% {
-    top: -2%;
-    right: 18%;
-    left: auto;
-    transform: rotate(5deg) scale(1);
-  }
-  65% {
-    top: 5%;
-    right: 22%;
-    left: auto;
-    transform: rotate(-8deg) scale(1);
-  }
-  78% {
-    /* Approaching K - slight overshoot */
-    top: -8%;
-    right: 28%;
-    left: auto;
-    transform: rotate(12deg) scale(1.05);
-  }
-  88% {
-    /* Landing bounce */
-    top: 2%;
-    right: 30%;
-    left: auto;
-    transform: rotate(-5deg) scale(0.95);
-  }
-  95% {
-    /* Settle */
-    top: -3%;
-    right: 29%;
-    left: auto;
-    transform: rotate(2deg) scale(1);
-  }
-  100% {
-    /* Final resting position on top of K */
-    opacity: 1;
-    top: -10%;
-    right: 28%;
-    left: auto;
-    transform: rotate(0deg) scale(1);
-  }
-}
-
-/* Wing flap animation for the flying butterfly */
-@keyframes butterflyWingFlap {
-  0% {
-    transform: scaleX(1) translateY(0);
-  }
-  100% {
-    transform: scaleX(0.75) translateY(-2px);
-  }
-}
-
-/* Wing groups inside the flying butterfly */
-.flying-butterfly .fb-wing-left,
-.flying-butterfly .fb-wing-right {
-  transform-origin: center;
-  animation: fbWing .22s ease-in-out infinite alternate;
-}
-@keyframes fbWing {
-  0%   { transform: scaleX(1) rotateY(0deg); }
-  100% { transform: scaleX(0.55) rotateY(50deg); }
-}
-
-/* Gentle hover once landed - subtle float */
-.flying-butterfly.landed {
-  animation:
-    butterflyFlightToK 4.8s cubic-bezier(.25, .46, .45, .94) 2s forwards,
-    butterflyWingFlap .25s ease-in-out 2s infinite alternate,
-    landedFloat 3s ease-in-out 6.8s infinite alternate;
-}
-@keyframes landedFloat {
-  0%   { transform: translateY(0) rotate(0deg); }
-  100% { transform: translateY(-3px) rotate(2deg); }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 820px) {
   .hero .wrap { grid-template-columns: 1fr; text-align: center; }
   .hero p { margin-inline: auto; }
   .actions { justify-content: center; }
   .art { order: -1; }
-  .hero-wordmark::before,
-  .hero-wordmark::after { width: clamp(20px, 6vw, 50px); }
-  .flying-butterfly {
-    width: clamp(30px, 9vw, 50px);
-    height: clamp(30px, 9vw, 50px);
-  }
+  .ring { width: min(55vw, 220px); }
 }
 
 /* Rain */
@@ -575,18 +336,19 @@ a, .btn, .card, .card3d { cursor: none; }
   box-shadow: 0 10px 30px rgba(58, 15, 29, .25);
   transition: filter .3s, scale .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s;
   animation: openup 1.8s cubic-bezier(.2, .7, .2, 1) both;
+  background: linear-gradient(160deg, var(--cotton-rose), var(--petal-rouge));
 }
 .card3d:hover {
   scale: 1.3;
   filter: brightness(1.08) saturate(1.1);
   box-shadow: 0 24px 50px rgba(255, 10, 84, .35);
 }
-.card3d svg { width: 100%; height: 100%; }
-.card3d:nth-child(5n+1) { background: linear-gradient(160deg, var(--cotton-rose), var(--petal-rouge)); }
-.card3d:nth-child(5n+2) { background: linear-gradient(160deg, var(--soft-blush), var(--cotton-candy)); }
-.card3d:nth-child(5n+3) { background: linear-gradient(160deg, var(--cherry-blossom), var(--hot-fuchsia)); }
-.card3d:nth-child(5n+4) { background: linear-gradient(160deg, var(--pastel-pink), var(--wild-strawberry)); }
-.card3d:nth-child(5n)   { background: linear-gradient(160deg, var(--cotton-candy), var(--bubblegum-pink)); }
+.card3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 @keyframes turn {
   from { transform: translateZ(calc(var(--r) * -1)) rotateY(0deg); }
   to   { transform: translateZ(calc(var(--r) * -1)) rotateY(-360deg); }
@@ -716,47 +478,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <a class="btn btn-outline" href="#about">Our story</a>
       </div>
     </div>
-    <div class="art" aria-hidden="true" id="wordmarkStage">
-      <div class="hero-wordmark" id="heroWordmark">
-        <div class="glow"></div>
-        <span class="sparkle s1"></span>
-        <span class="sparkle s2"></span>
-        <span class="sparkle s3"></span>
-        <span class="sparkle s4"></span>
-        <span class="sparkle s5"></span>
-        <span class="sparkle s6"></span>
-
-        <!-- Flying butterfly that lands on the K (last letter) -->
-        <svg class="flying-butterfly" id="flyingButterfly" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="fbWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ff0a54"/>
-              <stop offset="50%" stop-color="#ff5c8a"/>
-              <stop offset="100%" stop-color="#ff99ac"/>
-            </linearGradient>
-            <linearGradient id="fbWingGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ff477e"/>
-              <stop offset="100%" stop-color="#ffb3c7"/>
-            </linearGradient>
-          </defs>
-          <g class="fb-wing-left">
-            <path d="M40 40 C30 12 8 12 8 28 C8 40 24 44 40 40 Z" fill="url(#fbWingGrad)" opacity="0.95"/>
-            <path d="M40 42 C22 42 14 58 24 66 C34 72 38 54 40 42 Z" fill="url(#fbWingGrad2)" opacity="0.9"/>
-          </g>
-          <g class="fb-wing-right">
-            <path d="M40 40 C50 12 72 12 72 28 C72 40 56 44 40 40 Z" fill="url(#fbWingGrad)" opacity="0.95"/>
-            <path d="M40 42 C58 42 66 58 56 66 C46 72 42 54 40 42 Z" fill="url(#fbWingGrad2)" opacity="0.9"/>
-          </g>
-          <!-- Body -->
-          <ellipse cx="40" cy="40" rx="2" ry="14" fill="#3a0f1d"/>
-          <!-- Antennae -->
-          <path d="M40 28 Q36 20 32 16" stroke="#3a0f1d" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M40 28 Q44 20 48 16" stroke="#3a0f1d" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <circle cx="32" cy="16" r="1.5" fill="#3a0f1d"/>
-          <circle cx="48" cy="16" r="1.5" fill="#3a0f1d"/>
-        </svg>
-      </div>
-    </div>
+    <div class="art" aria-hidden="true"><div class="ring"></div></div>
   </div>
 </header>
 
@@ -800,14 +522,30 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     </header>
     <div class="scene">
       <div class="ring3d">
-        <div class="card3d" style="--i:0"><svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silver1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#c0c0c0;stop-opacity:1" /></linearGradient></defs><circle cx="100" cy="60" r="12" fill="url(#silver1)" stroke="#b0b0b0" stroke-width="2"/><path d="M100 72 Q85 100 85 140 Q85 180 100 200 Q115 180 115 140 Q115 100 100 72" fill="url(#silver1)" stroke="#a0a0a0" stroke-width="2"/><circle cx="100" cy="200" r="8" fill="url(#silver1)" stroke="#b0b0b0" stroke-width="1.5"/></svg></div>
-        <div class="card3d" style="--i:1"><svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silver2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" /></linearGradient></defs><ellipse cx="100" cy="130" rx="70" ry="80" fill="none" stroke="url(#silver2)" stroke-width="8"/><path d="M100 110 C95 100 85 100 85 110 C85 120 100 130 100 130 C100 130 115 120 115 110 C115 100 105 100 100 110 Z" fill="url(#silver2)" stroke="#b0b0b0" stroke-width="1.5"/></svg></div>
-        <div class="card3d" style="--i:2"><svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silver3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e0e0e0;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#c8c8c8;stop-opacity:1" /></linearGradient></defs><path d="M60 40 Q100 60 140 40" fill="none" stroke="url(#silver3)" stroke-width="3"/><circle cx="100" cy="100" r="15" fill="url(#silver3)" stroke="#a0a0a0" stroke-width="2"/><path d="M100 115 L100 180" stroke="url(#silver3)" stroke-width="2"/><circle cx="100" cy="190" r="20" fill="url(#silver3)" stroke="#b0b0b0" stroke-width="2"/><circle cx="100" cy="190" r="8" fill="#ff69b4" opacity="0.6"/></svg></div>
-        <div class="card3d" style="--i:3"><svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silver4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" /></linearGradient></defs><rect x="85" y="60" width="30" height="140" rx="8" fill="url(#silver4)" stroke="#a0a0a0" stroke-width="2"/><circle cx="100" cy="130" r="45" fill="url(#silver4)" stroke="#b0b0b0" stroke-width="3"/><circle cx="100" cy="130" r="38" fill="#f8f8f8" stroke="#c0c0c0" stroke-width="1"/><line x1="100" y1="130" x2="100" y2="105" stroke="#333" stroke-width="2" stroke-linecap="round"/><line x1="100" y1="130" x2="120" y2="130" stroke="#333" stroke-width="2" stroke-linecap="round"/><circle cx="100" cy="130" r="3" fill="#333"/></svg></div>
-        <div class="card3d" style="--i:4"><svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silver5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#c8c8c8;stop-opacity:1" /></linearGradient></defs><ellipse cx="100" cy="130" rx="50" ry="60" fill="none" stroke="url(#silver5)" stroke-width="12"/><circle cx="100" cy="80" r="18" fill="url(#silver5)" stroke="#a0a0a0" stroke-width="2"/><path d="M92 75 L100 65 L108 75 L100 85 Z" fill="#ff69b4" opacity="0.7"/></svg></div>
-        <div class="card3d" style="--i:5"><svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silver6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" /></linearGradient></defs><circle cx="70" cy="130" r="45" fill="none" stroke="url(#silver6)" stroke-width="6"/><circle cx="130" cy="130" r="45" fill="none" stroke="url(#silver6)" stroke-width="6"/><circle cx="70" cy="85" r="6" fill="url(#silver6)"/><circle cx="130" cy="85" r="6" fill="url(#silver6)"/></svg></div>
-        <div class="card3d" style="--i:6"><svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silver7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#c8c8c8;stop-opacity:1" /></linearGradient></defs><circle cx="60" cy="90" r="25" fill="none" stroke="url(#silver7)" stroke-width="4"/><circle cx="140" cy="90" r="25" fill="none" stroke="url(#silver7)" stroke-width="4"/><ellipse cx="100" cy="170" rx="40" ry="45" fill="none" stroke="url(#silver7)" stroke-width="5"/><path d="M100 145 C95 135 85 135 85 145 C85 155 100 165 100 165 C100 165 115 155 115 145 C115 135 105 135 100 145 Z" fill="url(#silver7)" stroke="#b0b0b0" stroke-width="1"/></svg></div>
-        <div class="card3d" style="--i:7"><svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silver8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" /><stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" /><stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" /></linearGradient></defs><ellipse cx="70" cy="100" rx="30" ry="35" fill="none" stroke="url(#silver8)" stroke-width="8"/><ellipse cx="130" cy="100" rx="30" ry="35" fill="none" stroke="url(#silver8)" stroke-width="8"/><ellipse cx="70" cy="180" rx="30" ry="35" fill="none" stroke="url(#silver8)" stroke-width="8"/><ellipse cx="130" cy="180" rx="30" ry="35" fill="none" stroke="url(#silver8)" stroke-width="8"/><circle cx="70" cy="70" r="8" fill="#ff69b4" opacity="0.6"/><circle cx="130" cy="150" r="8" fill="#ff69b4" opacity="0.6"/></svg></div>
+        <div class="card3d" style="--i:0">
+          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-04.jpg?v=1796566704" alt="Titernik jewelry piece 1" loading="lazy">
+        </div>
+        <div class="card3d" style="--i:1">
+          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-08.jpg?v=1796566704" alt="Titernik jewelry piece 2" loading="lazy">
+        </div>
+        <div class="card3d" style="--i:2">
+          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-02.jpg?v=1796566714" alt="Titernik jewelry piece 3" loading="lazy">
+        </div>
+        <div class="card3d" style="--i:3">
+          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-59.jpg?v=1796566714" alt="Titernik jewelry piece 4" loading="lazy">
+        </div>
+        <div class="card3d" style="--i:4">
+          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-57.jpg?v=1796566714" alt="Titernik jewelry piece 5" loading="lazy">
+        </div>
+        <div class="card3d" style="--i:5">
+          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-55.jpg?v=1796566714" alt="Titernik jewelry piece 6" loading="lazy">
+        </div>
+        <div class="card3d" style="--i:6">
+          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-53.jpg?v=1796566714" alt="Titernik jewelry piece 7" loading="lazy">
+        </div>
+        <div class="card3d" style="--i:7">
+          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-49.jpg?v=1796566724" alt="Titernik jewelry piece 8" loading="lazy">
+        </div>
       </div>
     </div>
     <div class="scene-quote" aria-hidden="true">
@@ -842,47 +580,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 </footer>
 
 <script>
-// Inject letters for staggered animation
-const wordmark = document.getElementById('heroWordmark');
-const letters = 'TITERNIK'.split('');
-letters.forEach((ch, idx) => {
-  const span = document.createElement('span');
-  span.className = 'letter';
-  span.textContent = ch;
-  span.style.setProperty('--n', idx);
-  wordmark.appendChild(span);
-});
-
-// 3D tilt on mouse move
-const stage = document.getElementById('wordmarkStage');
-let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0;
-
-stage.addEventListener('mousemove', (e) => {
-  const rect = stage.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-  const dx = (e.clientX - cx) / (rect.width / 2);
-  const dy = (e.clientY - cy) / (rect.height / 2);
-  targetRy = dx * 10;
-  targetRx = -dy * 8;
-});
-stage.addEventListener('mouseleave', () => { targetRx = 0; targetRy = 0; });
-
-function tiltLoop() {
-  curRx += (targetRx - curRx) * 0.08;
-  curRy += (targetRy - curRy) * 0.08;
-  wordmark.style.transform = `rotateX(${curRx}deg) rotateY(${curRy}deg)`;
-  requestAnimationFrame(tiltLoop);
-}
-tiltLoop();
-
-// Mark butterfly as landed after flight completes (for gentle float)
-const flyingButterfly = document.getElementById('flyingButterfly');
-setTimeout(() => {
-  flyingButterfly.classList.add('landed');
-}, 6800);
-
-// Butterfly cursor
 const butterfly = document.getElementById('butterflyCursor');
 let mouseX = 0, mouseY = 0;
 let butterflyX = 0, butterflyY = 0;
@@ -937,3 +634,4 @@ document.addEventListener('mouseenter', () => { butterfly.style.opacity = '1'; }
 
 </body>
 </html>
+

@@ -37,7 +37,7 @@
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
-  background: #fff;
+  background: var(--soft-blush);
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.7;
@@ -176,16 +176,29 @@ a, .btn, .card, .card3d { cursor: none; }
 .hero p { max-width: 29rem; margin: 1.5rem 0 2.2rem; color: var(--muted); font-size: 1.1rem; animation: rise 1s .15s cubic-bezier(.2, .7, .2, 1) both; }
 .actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: rise 1s .3s cubic-bezier(.2, .7, .2, 1) both; }
 
+/* Brand word in the hero (replaces the ring) */
 .art { display: grid; place-items: center; }
-.ring {
-  width: min(70vw, 360px); aspect-ratio: 1; border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--hot-fuchsia), var(--cotton-candy), var(--soft-blush), var(--bubblegum-tint), var(--wild-strawberry), var(--cherry-blossom), var(--hot-fuchsia));
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 30px), #000 calc(100% - 29px));
-          mask: radial-gradient(farthest-side, transparent calc(100% - 30px), #000 calc(100% - 29px));
-  animation: spin 30s linear infinite;
-  filter: drop-shadow(0 20px 40px rgba(255, 10, 84, .25));
+.brand-word {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  letter-spacing: .1em;
+  line-height: 1;
+  text-align: center;
+  max-width: 100%;
+  background: linear-gradient(135deg, var(--hot-fuchsia), var(--bubblegum-pink) 55%, var(--wild-strawberry));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 10px 24px rgba(255, 10, 84, .25));
+  animation: brandIn 1.4s cubic-bezier(.2, .7, .2, 1) .3s both, brandFloat 6s ease-in-out 1.7s infinite alternate;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes brandIn {
+  from { opacity: 0; letter-spacing: .3em; filter: blur(8px) drop-shadow(0 10px 24px rgba(255, 10, 84, .25)); }
+  to   { opacity: 1; letter-spacing: .1em; filter: blur(0) drop-shadow(0 10px 24px rgba(255, 10, 84, .25)); }
+}
+@keyframes brandFloat { to { transform: translateY(-10px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 820px) {
@@ -193,7 +206,6 @@ a, .btn, .card, .card3d { cursor: none; }
   .hero p { margin-inline: auto; }
   .actions { justify-content: center; }
   .art { order: -1; }
-  .ring { width: min(55vw, 220px); }
 }
 
 /* Rain */
@@ -251,13 +263,13 @@ a, .btn, .card, .card3d { cursor: none; }
 @media (max-width: 820px) { .about .wrap { grid-template-columns: 1fr; } }
 
 /* Features */
-.features { background: var(--soft-blush); }
+.features { background: var(--cotton-rose); }
 .features header { max-width: 34rem; margin-bottom: 3rem; }
 .features header p { color: var(--muted); margin-top: 1rem; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .card {
-  background: #fff; border-radius: 1.2rem; padding: 2rem 1.8rem;
-  border: 1px solid var(--cotton-rose);
+  background: var(--soft-blush); border-radius: 1.2rem; padding: 2rem 1.8rem;
+  border: 1px solid var(--pastel-pink);
   transition: transform .35s, box-shadow .35s, border-color .35s;
 }
 .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(255, 71, 126, .15); border-color: var(--cotton-candy); }
@@ -278,7 +290,7 @@ a, .btn, .card, .card3d { cursor: none; }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 
 /* Gallery */
-.gallery { overflow: hidden; }
+.gallery { overflow: hidden; background: linear-gradient(180deg, var(--cotton-rose) 0%, var(--soft-blush) 100%); }
 .gallery header { text-align: center; max-width: 36rem; margin: 0 auto 2.5rem; }
 .gallery header p { color: var(--muted); margin-top: .8rem; }
 .scene {
@@ -517,9 +529,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <span class="logo-text">TITERNIK</span>
     </a>
     <ul>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#features">Why us</a></li>
-      <li><a href="#gallery">Gallery</a></li>
       <li><a class="btn btn-primary" href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -556,42 +568,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <a class="btn btn-outline" href="#about">Our story</a>
       </div>
     </div>
-    <div class="art" aria-hidden="true"><div class="ring"></div></div>
+    <div class="art" aria-hidden="true"><div class="brand-word">TITERNIK</div></div>
   </div>
 </header>
 
-<section class="about" id="about">
-  <div class="wrap">
-    <h2>A small shop with a personal touch.</h2>
-    <div>
-      <p>Titernik Accessorize is a jewelry and accessories shop in the center of Yerevan. We focus on silver jewelry that is easy to wear every day, and on gifts that feel thoughtful.</p>
-      <p>Our selection is small on purpose, so every piece is chosen with care. When you visit, our team will gladly help you find the right one.</p>
-      <div class="facts">
-        <div><strong>Silver</strong><span>jewelry and accessories</span></div>
-        <div><strong>Gifts</strong><span>for every occasion</span></div>
-        <div><strong>Yerevan</strong><span>Tumanyan Street</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="features" id="features">
-  <div class="wrap">
-    <header>
-      <h2>Why choose Titernik</h2>
-      <p>Simple, beautiful pieces and friendly service, all in one place.</p>
-    </header>
-    <div class="grid">
-      <article class="card"><div class="icon i-ring"></div><h3>Silver jewelry</h3><p>Elegant silver pieces designed for daily wear and special moments.</p></article>
-      <article class="card"><div class="icon i-diamond"></div><h3>Wide range</h3><p>Earrings, bracelets, necklaces and watches, so you can complete a whole look.</p></article>
-      <article class="card"><div class="icon i-star"></div><h3>Ready-to-give gifts</h3><p>Find a present for birthdays, anniversaries or just because.</p></article>
-      <article class="card"><div class="icon i-ring"></div><h3>Accessible prices</h3><p>Beautiful accessories that fit comfortably into your budget.</p></article>
-      <article class="card"><div class="icon i-diamond"></div><h3>Friendly help</h3><p>Not sure what suits you? Our seller is happy to guide your choice.</p></article>
-      <article class="card"><div class="icon i-star"></div><h3>Central location</h3><p>Find us on Tumanyan Street, a short walk from Republic Square.</p></article>
-    </div>
-  </div>
-</section>
-
+<!-- Gallery (moved up, right after the hero) -->
 <section class="gallery" id="gallery">
   <div class="wrap">
     <header>
@@ -628,6 +609,38 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     </div>
     <div class="scene-quote" aria-hidden="true">
       <span>Your beauty—<br>delicate like<br>butterfly wings</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>A small shop with a personal touch.</h2>
+    <div>
+      <p>Titernik Accessorize is a jewelry and accessories shop in the center of Yerevan. We focus on silver jewelry that is easy to wear every day, and on gifts that feel thoughtful.</p>
+      <p>Our selection is small on purpose, so every piece is chosen with care. When you visit, our team will gladly help you find the right one.</p>
+      <div class="facts">
+        <div><strong>Silver</strong><span>jewelry and accessories</span></div>
+        <div><strong>Gifts</strong><span>for every occasion</span></div>
+        <div><strong>Yerevan</strong><span>Tumanyan Street</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <header>
+      <h2>Why choose Titernik</h2>
+      <p>Simple, beautiful pieces and friendly service, all in one place.</p>
+    </header>
+    <div class="grid">
+      <article class="card"><div class="icon i-ring"></div><h3>Silver jewelry</h3><p>Elegant silver pieces designed for daily wear and special moments.</p></article>
+      <article class="card"><div class="icon i-diamond"></div><h3>Wide range</h3><p>Earrings, bracelets, necklaces and watches, so you can complete a whole look.</p></article>
+      <article class="card"><div class="icon i-star"></div><h3>Ready-to-give gifts</h3><p>Find a present for birthdays, anniversaries or just because.</p></article>
+      <article class="card"><div class="icon i-ring"></div><h3>Accessible prices</h3><p>Beautiful accessories that fit comfortably into your budget.</p></article>
+      <article class="card"><div class="icon i-diamond"></div><h3>Friendly help</h3><p>Not sure what suits you? Our seller is happy to guide your choice.</p></article>
+      <article class="card"><div class="icon i-star"></div><h3>Central location</h3><p>Find us on Tumanyan Street, a short walk from Republic Square.</p></article>
     </div>
   </div>
 </section>

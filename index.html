@@ -29,7 +29,7 @@
 
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --max: 1100px;
+  --max: 1240px;
   --pad: clamp(1.25rem, 5vw, 3rem);
 }
 
@@ -44,57 +44,57 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--hot-fuchsia); outline-offset: 3px; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; }
-h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
-section { padding: clamp(4rem, 9vw, 7rem) 0; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
+section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
 
 .btn {
   display: inline-block;
   padding: .9rem 2rem;
   border-radius: 999px;
   font-weight: 600;
-  font-size: .95rem;
+  font-size: .82rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
   border: 1px solid transparent;
-  transition: transform .3s, box-shadow .3s, background .3s, color .3s;
+  transition: transform .3s, box-shadow .3s, background .3s, color .3s, border-color .3s;
 }
 .btn-primary { background: var(--hot-fuchsia); color: #fff; }
 .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255, 10, 84, .3); background: var(--wild-strawberry); }
 .btn-outline { border-color: var(--ink); color: var(--ink); }
 .btn-outline:hover { background: var(--ink); color: #fff; }
+.btn-light { background: #fff; color: var(--ink); }
+.btn-light:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, .25); }
+.btn-ghost { border-color: rgba(255, 255, 255, .75); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, .15); }
+.link-arrow {
+  font-size: .76rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  border-bottom: 1px solid currentColor; padding-bottom: .25rem; transition: color .3s;
+}
+.link-arrow:hover { color: var(--accent-deep); }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
 
-/* Butterfly cursor */
+/* ===== Butterfly cursor ===== */
 .butterfly-cursor {
-  position: fixed;
-  width: 40px;
-  height: 40px;
-  pointer-events: none;
-  z-index: 9999;
-  transition: opacity 0.2s ease;
-  will-change: transform, left, top;
+  position: fixed; width: 40px; height: 40px; pointer-events: none; z-index: 9999;
+  opacity: 0; transition: opacity .2s ease; will-change: transform, left, top;
 }
 .butterfly-cursor svg { width: 100%; height: 100%; overflow: visible; }
-.butterfly-cursor .wing-left,
-.butterfly-cursor .wing-right {
-  transform-origin: 20px 20px;
-  animation: wingFlap 0.3s ease-in-out infinite alternate;
+.butterfly-cursor .wing-left, .butterfly-cursor .wing-right {
+  transform-origin: 20px 20px; animation: wingFlap .3s ease-in-out infinite alternate;
 }
-.butterfly-cursor.hovering .wing-left,
-.butterfly-cursor.hovering .wing-right {
-  animation: wingFlapFast 0.15s ease-in-out infinite alternate;
+.butterfly-cursor.hovering .wing-left, .butterfly-cursor.hovering .wing-right {
+  animation: wingFlapFast .15s ease-in-out infinite alternate;
 }
-@keyframes wingFlap {
-  0% { transform: rotateY(0deg) scaleX(1); }
-  100% { transform: rotateY(60deg) scaleX(0.6); }
-}
-@keyframes wingFlapFast {
-  0% { transform: rotateY(0deg) scaleX(1); }
-  100% { transform: rotateY(70deg) scaleX(0.4); }
-}
-a, .btn, .card, .card3d { cursor: none; }
+@keyframes wingFlap { 0% { transform: rotateY(0deg) scaleX(1); } 100% { transform: rotateY(60deg) scaleX(.6); } }
+@keyframes wingFlapFast { 0% { transform: rotateY(0deg) scaleX(1); } 100% { transform: rotateY(70deg) scaleX(.4); } }
+html.bf-on, html.bf-on * { cursor: none !important; }
+@media (hover: none) { .butterfly-cursor { display: none; } }
 
-/* Intro */
+/* ===== Intro ===== */
 .intro {
   position: fixed; inset: 0; z-index: 9000;
   display: grid; place-items: center; overflow: hidden;
@@ -136,97 +136,90 @@ a, .btn, .card, .card3d { cursor: none; }
   100% { transform: translate(0, 0) rotate(var(--rf)); }
 }
 
-/* Nav */
+/* ===== Announcement bar ===== */
+.announce {
+  background: var(--ink); color: var(--soft-blush); overflow: hidden; white-space: nowrap;
+  font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; padding: .6rem 0; position: relative; z-index: 11;
+}
+.announce-track { display: inline-flex; animation: marq 40s linear infinite; }
+.announce-track span { padding: 0 2.5rem; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+/* ===== Nav (transparent over the hero, pink once scrolled) ===== */
 .nav {
-  position: sticky; top: 0; z-index: 10;
-  background: linear-gradient(90deg, rgba(247, 202, 208, .92), rgba(251, 177, 189, .9));
+  position: sticky; top: 0; z-index: 20;
+  background: linear-gradient(90deg, rgba(247, 202, 208, .94), rgba(251, 177, 189, .92));
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--cotton-candy);
   box-shadow: 0 4px 20px rgba(255, 71, 126, .12);
+  transition: background .4s, border-color .4s, box-shadow .4s;
 }
 .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 4.2rem; }
-.logo { display: flex; align-items: center; gap: .6rem; cursor: none; }
+.logo { display: flex; align-items: center; gap: .6rem; }
 .logo-mark { width: 2.6rem; height: 2.6rem; flex-shrink: 0; transition: transform .4s ease; }
 .logo:hover .logo-mark { transform: rotate(12deg) scale(1.05); }
-.logo-text {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  color: var(--ink);
-}
+.logo-text { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: .04em; color: var(--ink); transition: color .4s; }
 @media (max-width: 520px) { .logo-text { display: none; } }
-.nav ul { display: flex; align-items: center; gap: 2rem; list-style: none; padding: 0; font-size: .92rem; font-weight: 500; }
-.nav ul a { color: var(--ink); transition: color .3s; }
-.nav ul a:hover { color: var(--accent-deep); }
-.nav .btn { padding: .55rem 1.3rem; font-size: .88rem; color: #fff; }
-.nav ul a.btn:hover { color: #fff; }
-@media (max-width: 640px) { .nav ul li:not(:last-child) { display: none; } }
+.nav .links { display: flex; align-items: center; gap: 2rem; list-style: none; padding: 0; font-size: .85rem; font-weight: 500; letter-spacing: .06em; }
+.nav .links > li { position: relative; }
+.nav .links > li > a:not(.btn) { color: var(--ink); transition: color .3s; padding: 1.4rem 0; display: inline-block; }
+.nav .links > li > a:not(.btn):hover { color: var(--accent-deep); }
+.nav .btn { padding: .55rem 1.3rem; font-size: .74rem; color: #fff; }
+.nav .links a.btn:hover { color: #fff; }
+.sub {
+  position: absolute; top: 100%; left: -1rem; min-width: 11rem; list-style: none; padding: .6rem;
+  background: var(--soft-blush); border: 1px solid var(--pastel-pink); border-radius: .8rem;
+  box-shadow: 0 18px 40px rgba(58, 15, 29, .15);
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s, transform .3s, visibility .3s;
+}
+.has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
+.sub a { display: block; padding: .5rem .8rem; border-radius: .5rem; color: var(--ink); font-size: .88rem; letter-spacing: 0; }
+.sub a:hover { background: var(--cotton-rose); }
+/* at the very top of the page the menu floats over the photo */
+.nav.at-top { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; box-shadow: none; }
+.nav.at-top .logo-text, .nav.at-top .links > li > a:not(.btn) { color: #fff; }
+.nav.at-top .links > li > a:not(.btn):hover { color: var(--cotton-candy); }
+@media (max-width: 760px) { .nav .links > li:not(:last-child) { display: none; } }
 
-/* Hero */
+/* ===== Hero (full-bleed photo) ===== */
 .hero {
-  position: relative;
-  background:
-    radial-gradient(50% 60% at 85% 30%, var(--cotton-rose), transparent 70%),
-    var(--soft-blush);
-  overflow: hidden;
+  position: relative; margin-top: -4.2rem; min-height: min(92vh, 860px);
+  padding: 8rem 0 5rem; display: flex; align-items: flex-end;
+  color: #fff; overflow: hidden; background: var(--ink);
 }
-.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
-.hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; }
-.hero p { max-width: 29rem; margin: 1.5rem 0 2.2rem; color: var(--muted); font-size: 1.1rem; animation: rise 1s .15s cubic-bezier(.2, .7, .2, 1) both; }
-.actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: rise 1s .3s cubic-bezier(.2, .7, .2, 1) both; }
-
-/* Brand word in the hero (replaces the ring) */
-.art { display: grid; place-items: center; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; animation: heroZoom 3s cubic-bezier(.2, .7, .2, 1) 5.4s both; }
+@keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(58, 15, 29, .5), rgba(58, 15, 29, .15) 38%, rgba(58, 15, 29, .72));
+}
+.hero .wrap { position: relative; z-index: 3; width: 100%; }
 .brand-word {
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
-  letter-spacing: .1em;
-  line-height: 1;
-  text-align: center;
-  max-width: 100%;
-  background: linear-gradient(135deg, var(--hot-fuchsia), var(--bubblegum-pink) 55%, var(--wild-strawberry));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 10px 24px rgba(255, 10, 84, .25));
-  animation: brandIn 1.4s cubic-bezier(.2, .7, .2, 1) .3s both, brandFloat 6s ease-in-out 1.7s infinite alternate;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(2.6rem, 10vw, 7rem); letter-spacing: .16em; line-height: 1;
+  color: #fff; text-shadow: 0 6px 34px rgba(255, 10, 84, .45);
+  animation: rise 1.2s cubic-bezier(.2, .7, .2, 1) 5.7s both;
 }
-@keyframes brandIn {
-  from { opacity: 0; letter-spacing: .3em; filter: blur(8px) drop-shadow(0 10px 24px rgba(255, 10, 84, .25)); }
-  to   { opacity: 1; letter-spacing: .1em; filter: blur(0) drop-shadow(0 10px 24px rgba(255, 10, 84, .25)); }
+.hero h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem); max-width: 26ch; margin: 1.2rem 0 1rem;
+  animation: rise 1.2s cubic-bezier(.2, .7, .2, 1) 5.85s both;
 }
-@keyframes brandFloat { to { transform: translateY(-10px); } }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.hero p { max-width: 30rem; color: rgba(255, 255, 255, .9); font-size: 1.05rem; margin-bottom: 2rem; animation: rise 1.2s cubic-bezier(.2, .7, .2, 1) 6s both; }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: rise 1.2s cubic-bezier(.2, .7, .2, 1) 6.15s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 820px) {
-  .hero .wrap { grid-template-columns: 1fr; text-align: center; }
-  .hero p { margin-inline: auto; }
-  .actions { justify-content: center; }
-  .art { order: -1; }
-}
-
-/* Rain */
-.rain { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; container-type: size; }
-.rain .p {
-  position: absolute; top: 0; left: var(--x);
-  width: var(--s); height: var(--s);
-  animation: fall var(--d) linear var(--l) infinite;
-}
+/* ===== Falling stars and petals (inside the hero) ===== */
+.rain { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; container-type: size; }
+.rain .p { position: absolute; top: 0; left: var(--x); width: var(--s); height: var(--s); animation: fall var(--d) linear var(--l) infinite; }
 .rain .p::before { content: ""; display: block; width: 100%; height: 100%; }
 @keyframes fall {
-  0%   { transform: translateY(-10px); opacity: 0; }
-  8%   { opacity: 1; }
-  85%  { opacity: 1; }
+  0% { transform: translateY(-10px); opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; }
   100% { transform: translateY(100vh); opacity: 0; }
 }
 @supports (height: 1cqh) {
   @keyframes fall {
-    0%   { transform: translateY(-10px); opacity: 0; }
-    8%   { opacity: 1; }
-    85%  { opacity: 1; }
+    0% { transform: translateY(-10px); opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; }
     100% { transform: translateY(100cqh); opacity: 0; }
   }
 }
@@ -236,243 +229,177 @@ a, .btn, .card, .card3d { cursor: none; }
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
   animation: twinkle 1.3s ease-in-out calc(var(--l) * .4) infinite alternate;
 }
-@keyframes twinkle {
-  from { transform: scale(.35) rotate(0deg);   opacity: .35; }
-  to   { transform: scale(1.25) rotate(45deg); opacity: 1; }
-}
+@keyframes twinkle { from { transform: scale(.35) rotate(0deg); opacity: .35; } to { transform: scale(1.25) rotate(45deg); opacity: 1; } }
 .rain .f::before {
-  height: calc(var(--s) * 1.3);
-  border-radius: 100% 0 100% 0;
+  height: calc(var(--s) * 1.3); border-radius: 100% 0 100% 0;
   background: linear-gradient(135deg, var(--wild-strawberry), var(--cotton-candy));
   animation: sway 3.2s ease-in-out calc(var(--l) * .3) infinite alternate;
 }
-.rain .f:nth-child(3n)::before   { background: linear-gradient(135deg, var(--bubblegum-pink), var(--petal-rouge)); }
+.rain .f:nth-child(3n)::before { background: linear-gradient(135deg, var(--bubblegum-pink), var(--petal-rouge)); }
 .rain .f:nth-child(3n+1)::before { background: linear-gradient(135deg, var(--hot-fuchsia), var(--bubblegum-tint)); }
-@keyframes sway {
-  from { transform: translateX(-16px) rotate(-35deg); }
-  to   { transform: translateX(16px)  rotate(55deg); }
-}
+@keyframes sway { from { transform: translateX(-16px) rotate(-35deg); } to { transform: translateX(16px) rotate(55deg); } }
 @media (max-width: 600px) { .rain .p:nth-child(n+11) { display: none; } }
 
-/* About */
-.about .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.about p { color: var(--muted); font-size: 1.08rem; margin-bottom: 1.2rem; max-width: 34rem; }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--pastel-pink); }
-.facts strong { display: block; font-family: var(--serif); font-size: 2.2rem; font-weight: 500; color: var(--accent-deep); line-height: 1.1; }
-.facts span { font-size: .88rem; color: var(--muted); }
-@media (max-width: 820px) { .about .wrap { grid-template-columns: 1fr; } }
-
-/* Features */
-.features { background: var(--cotton-rose); }
-.features header { max-width: 34rem; margin-bottom: 3rem; }
-.features header p { color: var(--muted); margin-top: 1rem; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-.card {
-  background: var(--soft-blush); border-radius: 1.2rem; padding: 2rem 1.8rem;
-  border: 1px solid var(--pastel-pink);
-  transition: transform .35s, box-shadow .35s, border-color .35s;
+/* ===== Bestsellers (swipeable row) ===== */
+.rail {
+  display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1.2rem;
+  scrollbar-width: thin; scrollbar-color: var(--cotton-candy) transparent;
 }
-.card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(255, 71, 126, .15); border-color: var(--cotton-candy); }
-.card h3 { font-size: 1.55rem; margin: 1.2rem 0 .5rem; }
-.card p { color: var(--muted); font-size: .98rem; }
-.icon {
-  width: 3.4rem; height: 3.4rem; border-radius: 50%;
-  display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--cotton-candy), var(--wild-strawberry));
-  transition: transform .5s;
-}
-.card:hover .icon { transform: rotate(20deg) scale(1.06); }
-.icon::before { content: ""; width: 1.2rem; height: 1.2rem; background: #fff; }
-.i-ring::before { border-radius: 50%; background: transparent; border: 3px solid #fff; }
-.i-diamond::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.i-star::before { clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); width: 1.5rem; height: 1.5rem; }
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.pcard { flex: 0 0 min(270px, 72vw); scroll-snap-align: start; display: block; }
+.pcard .pic { aspect-ratio: 4/5; overflow: hidden; border-radius: .9rem; background: var(--cotton-rose); }
+.pcard img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.pcard:hover img { transform: scale(1.07); }
+.pcard small { display: block; margin-top: .9rem; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.pcard h3 { font-size: 1.4rem; margin: .1rem 0; }
+.pcard b { font-weight: 600; font-size: .95rem; color: var(--accent-deep); }
+.rail-note { font-size: .82rem; color: var(--muted); margin-top: .6rem; }
 
-/* Gallery */
+/* ===== Two large tiles ===== */
+.tiles-section { padding-top: 0; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.tile {
+  position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: 1rem; color: #fff;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 2.2rem; gap: 1.2rem;
+}
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+.tile:hover img { transform: scale(1.06); }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(58, 15, 29, .75)); pointer-events: none; }
+.tile h2, .tile .btn { position: relative; z-index: 2; }
+
+/* ===== Made around you ===== */
+.about { background: var(--cotton-rose); }
+.about .lead { max-width: 42rem; margin: 1rem auto 0; text-align: center; color: var(--muted); font-size: 1.1rem; }
+.about h2 { text-align: center; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.2rem; }
+.step .pic { aspect-ratio: 4/5; border-radius: .9rem; overflow: hidden; margin-bottom: 1.3rem; }
+.step img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s; }
+.step:hover img { transform: scale(1.06); }
+.step .num { font-size: .7rem; font-weight: 600; letter-spacing: .2em; color: var(--accent-deep); }
+.step h3 { font-size: 1.7rem; margin: .2rem 0 .4rem; }
+.step p { color: var(--muted); margin-bottom: .9rem; }
+
+/* ===== Full-width photo band ===== */
+.band { position: relative; color: #fff; padding: 0; min-height: 540px; display: flex; align-items: center; overflow: hidden; }
+.band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(58, 15, 29, .82), rgba(58, 15, 29, .15)); }
+.band .wrap { position: relative; z-index: 2; padding-top: 4rem; padding-bottom: 4rem; }
+.band h2 { max-width: 16ch; margin-bottom: 1.2rem; }
+.band p { max-width: 30rem; color: rgba(255, 255, 255, .9); margin-bottom: 2rem; }
+
+/* ===== Shop by piece (round photos) ===== */
+.types { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6rem; text-align: center; }
+.shape { display: block; }
+.shape .dot { aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--cotton-rose); transition: transform .5s, border-color .4s; margin-bottom: .9rem; }
+.shape:hover .dot { transform: scale(1.06); border-color: var(--hot-fuchsia); }
+.shape img { width: 100%; height: 100%; object-fit: cover; }
+.shape span { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+@media (max-width: 900px) { .types { grid-template-columns: repeat(3, 1fr); } }
+
+/* ===== Gallery: 3D circle carousel ===== */
 .gallery { overflow: hidden; background: linear-gradient(180deg, var(--cotton-rose) 0%, var(--soft-blush) 100%); }
 .gallery header { text-align: center; max-width: 36rem; margin: 0 auto 2.5rem; }
 .gallery header p { color: var(--muted); margin-top: .8rem; }
-.scene {
-  --w: clamp(150px, 26vw, 220px);
-  --r: calc(var(--w) * 2.4);
-  height: calc(var(--w) * 2.4);
-  perspective: 1800px;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
+.scene { --w: clamp(150px, 26vw, 220px); --r: calc(var(--w) * 2.4); height: calc(var(--w) * 2.4); perspective: 1800px; display: grid; place-items: center; position: relative; }
 .scene-quote { text-align: center; margin-top: 3rem; padding: 0 1.5rem; }
 .scene-quote span {
-  font-family: var(--serif);
-  font-weight: 700;
-  font-style: italic;
-  font-size: clamp(1.4rem, 3.2vw, 2.6rem);
-  line-height: 1.15;
-  letter-spacing: .01em;
-  display: inline-block;
-  max-width: 22ch;
-  color: var(--ink);
+  font-family: var(--serif); font-weight: 700; font-style: italic;
+  font-size: clamp(1.4rem, 3.2vw, 2.6rem); line-height: 1.15; letter-spacing: .01em;
+  display: inline-block; max-width: 22ch;
   background: linear-gradient(135deg, #b8003f 0%, var(--hot-fuchsia) 40%, var(--wild-strawberry) 70%, #b8003f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  filter:
-    drop-shadow(0 1px 0 rgba(255, 255, 255, .9))
-    drop-shadow(0 2px 10px rgba(255, 10, 84, .25))
-    drop-shadow(0 0 22px rgba(255, 133, 161, .35));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .9)) drop-shadow(0 2px 10px rgba(255, 10, 84, .25)) drop-shadow(0 0 22px rgba(255, 133, 161, .35));
   animation: quoteIn 1.6s cubic-bezier(.2, .7, .2, 1) 2.2s both, quoteBreath 4.5s ease-in-out 3.8s infinite alternate;
 }
 @keyframes quoteIn {
   from { opacity: 0; letter-spacing: .2em; filter: blur(10px) drop-shadow(0 2px 10px rgba(255, 10, 84, .25)); }
-  to   { opacity: 1; letter-spacing: .02em; filter: blur(0) drop-shadow(0 1px 0 rgba(255, 255, 255, .9)) drop-shadow(0 2px 10px rgba(255, 10, 84, .25)) drop-shadow(0 0 22px rgba(255, 133, 161, .35)); }
+  to { opacity: 1; letter-spacing: .02em; filter: blur(0) drop-shadow(0 1px 0 rgba(255, 255, 255, .9)) drop-shadow(0 2px 10px rgba(255, 10, 84, .25)) drop-shadow(0 0 22px rgba(255, 133, 161, .35)); }
 }
-@keyframes quoteBreath {
-  from { transform: scale(1); }
-  to   { transform: scale(1.04); }
-}
-.ring3d {
-  position: relative;
-  width: var(--w);
-  aspect-ratio: 3/4;
-  transform-style: preserve-3d;
-  animation: turn 30s linear 1.8s infinite;
-  z-index: 1;
-}
+@keyframes quoteBreath { from { transform: scale(1); } to { transform: scale(1.04); } }
+.ring3d { position: relative; width: var(--w); aspect-ratio: 3/4; transform-style: preserve-3d; animation: turn 30s linear 1.8s infinite; z-index: 1; }
 .scene:hover .ring3d { animation-play-state: paused; }
 .card3d {
-  position: absolute; inset: 0; border-radius: 1rem; overflow: hidden;
-  display: grid; place-items: center;
+  position: absolute; inset: 0; border-radius: 1rem; overflow: hidden; display: grid; place-items: center;
   transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--r));
   box-shadow: 0 10px 30px rgba(58, 15, 29, .25);
   transition: filter .3s, scale .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s;
   animation: openup 1.8s cubic-bezier(.2, .7, .2, 1) both;
   background: linear-gradient(160deg, var(--cotton-rose), var(--petal-rouge));
 }
-.card3d:hover {
-  scale: 1.3;
-  filter: brightness(1.08) saturate(1.1);
-  box-shadow: 0 24px 50px rgba(255, 10, 84, .35);
-}
-.card3d img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-@keyframes turn {
-  from { transform: translateZ(calc(var(--r) * -1)) rotateY(0deg); }
-  to   { transform: translateZ(calc(var(--r) * -1)) rotateY(-360deg); }
-}
+.card3d:hover { scale: 1.3; filter: brightness(1.08) saturate(1.1); box-shadow: 0 24px 50px rgba(255, 10, 84, .35); }
+.card3d img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@keyframes turn { from { transform: translateZ(calc(var(--r) * -1)) rotateY(0deg); } to { transform: translateZ(calc(var(--r) * -1)) rotateY(-360deg); } }
 @keyframes openup { from { transform: rotateY(0deg) translateZ(0); opacity: 0; } 30% { opacity: 1; } }
 @supports (animation-timeline: view()) {
   .card3d { animation: openup linear both; animation-timeline: view(); animation-range: entry 5% entry 95%; }
 }
 @media (max-width: 600px) { .scene-quote span { font-size: 1.15rem; max-width: 18ch; } }
 
-/* Instagram CTA Section */
-.instagram-cta {
-  background: linear-gradient(135deg, var(--soft-blush) 0%, var(--cotton-rose) 50%, var(--cherry-blossom) 100%);
-  position: relative;
-  overflow: hidden;
-}
-.instagram-cta::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 60%;
-  height: 200%;
-  background: radial-gradient(ellipse, rgba(255, 10, 84, .08) 0%, transparent 60%);
-  pointer-events: none;
-}
-.instagram-cta .wrap {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  max-width: 44rem;
-}
-.instagram-cta .ig-icon {
-  width: 3.6rem;
-  height: 3.6rem;
-  margin: 0 auto 1.5rem;
-  border-radius: 22%;
-  background: linear-gradient(135deg, var(--hot-fuchsia) 0%, var(--wild-strawberry) 40%, var(--bubblegum-pink) 100%);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 30px rgba(255, 10, 84, .25);
-  transition: transform .4s ease, box-shadow .4s ease;
-}
-.instagram-cta a:hover .ig-icon {
-  transform: translateY(-4px) rotate(-6deg) scale(1.05);
-  box-shadow: 0 16px 40px rgba(255, 10, 84, .35);
-}
-.instagram-cta .ig-icon svg {
-  width: 1.9rem;
-  height: 1.9rem;
-  color: #fff;
-}
-.instagram-cta h2 {
-  margin-bottom: 1.2rem;
-}
-.instagram-cta p {
-  color: var(--muted);
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-  line-height: 1.6;
-}
-.instagram-cta .ig-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  padding: 1rem 2.2rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--hot-fuchsia), var(--wild-strawberry));
-  color: #fff;
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: .02em;
-  box-shadow: 0 10px 28px rgba(255, 10, 84, .3);
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-.instagram-cta .ig-link:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(255, 10, 84, .4);
-  color: #fff;
-}
-.instagram-cta .ig-link .arrow {
-  display: inline-block;
-  transition: transform .3s ease;
-}
-.instagram-cta .ig-link:hover .arrow {
-  transform: translateX(4px);
-}
+/* ===== Our craft, your story (Instagram row) ===== */
+.craft { text-align: center; }
+.craft p { color: var(--muted); max-width: 34rem; margin: 1rem auto 2.2rem; }
+.craft-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin-bottom: 2.2rem; }
+.craft-row a { aspect-ratio: 1; overflow: hidden; border-radius: .7rem; }
+.craft-row img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.craft-row a:hover img { transform: scale(1.1); }
 
-/* Contact */
+/* ===== Scrolling values strip ===== */
+.strip {
+  background: linear-gradient(90deg, var(--wild-strawberry), var(--hot-fuchsia)); color: #fff;
+  overflow: hidden; white-space: nowrap; padding: 1.1rem 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; letter-spacing: .04em;
+}
+.strip-track { display: inline-flex; animation: marq 36s linear infinite; }
+.strip-track span { padding: 0 1.6rem; }
+
+/* ===== Contact ===== */
 .contact { background: var(--ink); color: var(--soft-blush); }
 .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .contact p { color: var(--cotton-rose); margin: 1.2rem 0 1.8rem; max-width: 26rem; }
-.contact .btn-primary { margin-right: .6rem; }
+.contact .btn-primary { margin-right: .6rem; margin-bottom: .6rem; }
 .info { display: grid; gap: 1.3rem; }
 .info div { padding-bottom: 1.1rem; border-bottom: 1px solid rgba(255, 255, 255, .15); }
 .info small { display: block; color: var(--cotton-candy); font-size: .85rem; }
 .info a, .info span { font-family: var(--serif); font-size: 1.55rem; transition: color .3s; }
 .info a:hover { color: var(--bubblegum-tint); }
-@media (max-width: 820px) { .contact .wrap { grid-template-columns: 1fr; } }
 
-/* Footer */
-footer { background: #2a0b15; color: var(--cotton-candy); padding: 2rem 0; font-size: .88rem; }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
+/* ===== Footer ===== */
+footer { background: #2a0b15; color: var(--cotton-candy); padding: 4rem 0 1.5rem; font-size: .9rem; }
+.fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 2.5rem; padding-bottom: 3rem; }
+.fgrid h4 { font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #fff; margin-bottom: 1.1rem; }
+.fgrid a { display: block; padding: .2rem 0; transition: color .3s; }
+.fgrid a:hover { color: #fff; }
+.flogo { font-family: var(--serif); font-size: 2rem; font-weight: 600; letter-spacing: .1em; color: #fff; }
+.fgrid p { margin-top: .7rem; max-width: 24rem; }
+.news { display: flex; margin-top: .9rem; border-bottom: 1px solid rgba(255, 255, 255, .35); }
+.news input { flex: 1; min-width: 0; background: none; border: 0; color: #fff; padding: .7rem 0; font: inherit; outline: none; }
+.news input::placeholder { color: rgba(255, 255, 255, .5); }
+.news button { background: none; border: 0; color: #fff; font: inherit; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.fbottom { border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 1.4rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; font-size: .8rem; opacity: .85; }
 
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr; max-width: 28rem; margin-left: auto; margin-right: auto; }
+  .fgrid { grid-template-columns: 1fr 1fr; }
+  .craft-row { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: 1fr; }
+  .contact .wrap { grid-template-columns: 1fr; }
+  .hero { min-height: 640px; }
+}
+@media (max-width: 520px) {
+  .fgrid { grid-template-columns: 1fr; }
+  .craft-row { grid-template-columns: repeat(2, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) {
   .intro, .rain { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .brand-word, .hero h1, .hero p, .actions { opacity: 1; }
 }
 </style>
 </head>
 <body>
 
+<!-- Butterfly cursor -->
 <div class="butterfly-cursor" id="butterflyCursor">
   <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
     <g class="wing-left">
@@ -488,6 +415,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   </svg>
 </div>
 
+<!-- Opening intro -->
 <div class="intro" aria-hidden="true">
   <div class="word">Titernik Accessorize
     <span class="ib" style="--lx:4%;--ly:-.3em;--sx:-55vw;--sy:-30vh;--x1:-25vw;--y1:-22vh;--x2:20vw;--y2:-30vh;--x3:30vw;--y3:12vh;--r0:30deg;--r1:-40deg;--r2:70deg;--r3:150deg;--rf:-14deg;--d:0s;--w1:#ff0a54;--w2:#ff477e"><svg viewBox="0 0 32 32"><g class="wl"><path class="u" d="M16 16C12 4 3 4 3 11c0 5 6 7 13 5z"/><path class="d" d="M16 17C9 17 6 24 10 27c4 2 6-4 6-10z"/></g><g class="wr"><path class="u" d="M16 16C20 4 29 4 29 11c0 5-6 7-13 5z"/><path class="d" d="M16 17c7 0 10 7 6 10-4 2-6-4-6-10z"/></g><path d="M16 9l-3-5M16 9l3-5" stroke="#3a0f1d" fill="none" stroke-width="1.2" stroke-linecap="round"/><rect x="15" y="9" width="2" height="15" rx="1" fill="#3a0f1d"/></svg></span>
@@ -499,7 +427,16 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   </div>
 </div>
 
-<nav class="nav">
+<!-- Announcement bar -->
+<div class="announce" aria-label="Shop information">
+  <div class="announce-track">
+    <span>Silver jewelry &amp; gifts</span><span>Tumanyan St 38, Yerevan</span><span>Call +374 41 565544</span><span>Silver jewelry &amp; gifts</span><span>Tumanyan St 38, Yerevan</span><span>Call +374 41 565544</span>
+    <span>Silver jewelry &amp; gifts</span><span>Tumanyan St 38, Yerevan</span><span>Call +374 41 565544</span><span>Silver jewelry &amp; gifts</span><span>Tumanyan St 38, Yerevan</span><span>Call +374 41 565544</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top">
       <svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -528,16 +465,31 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </svg>
       <span class="logo-text">TITERNIK</span>
     </a>
-    <ul>
+    <ul class="links">
+      <li class="has-sub">
+        <a href="#bestsellers">Shop</a>
+        <ul class="sub">
+          <li><a href="#types">Earrings</a></li>
+          <li><a href="#types">Bracelets</a></li>
+          <li><a href="#types">Necklaces</a></li>
+          <li><a href="#types">Watches</a></li>
+          <li><a href="#types">Gifts</a></li>
+        </ul>
+      </li>
       <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#features">Why us</a></li>
-      <li><a class="btn btn-primary" href="#contact">Contact</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#contact">Visit</a></li>
+      <li><a class="btn btn-primary" href="tel:+37441565544">Call us</a></li>
     </ul>
   </div>
 </nav>
 
+<!-- Hero -->
 <header class="hero" id="top">
+  <div class="hero-bg">
+    <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-04.jpg?v=1796566704" alt="Titernik silver jewelry" fetchpriority="high">
+  </div>
+
   <div class="rain" aria-hidden="true">
     <span class="p s" style="--x:4%;--s:10px;--d:12s;--l:-2s"></span>
     <span class="p f" style="--x:12%;--s:14px;--d:14s;--l:-6s"></span>
@@ -560,19 +512,128 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   </div>
 
   <div class="wrap">
-    <div>
-      <h1>Silver jewelry for every day and every gift.</h1>
-      <p>Earrings, bracelets, necklaces and watches, chosen with care and sold in our Yerevan shop.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#contact">Visit the shop</a>
-        <a class="btn btn-outline" href="#about">Our story</a>
-      </div>
+    <div class="brand-word">TITERNIK</div>
+    <h1>Silver jewelry for every day and every gift.</h1>
+    <p>Earrings, bracelets, necklaces and watches, chosen with care and sold in our Yerevan shop.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="#bestsellers">Shop the collection</a>
+      <a class="btn btn-ghost" href="#contact">Visit the shop</a>
     </div>
-    <div class="art" aria-hidden="true"><div class="brand-word">TITERNIK</div></div>
   </div>
 </header>
 
-<!-- Gallery (moved up, right after the hero) -->
+<!-- Bestselling pieces -->
+<section id="bestsellers">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Our Bestselling Pieces</h2>
+      <a class="link-arrow" href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener">Explore the collection</a>
+    </div>
+    <div class="rail">
+      <a class="pcard" href="#contact">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-08.jpg?v=1796566704" alt="Silver cuff" loading="lazy"></div>
+        <small>Silver</small><h3>Silver Cuff</h3><b>$9</b>
+      </a>
+      <a class="pcard" href="#contact">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-02.jpg?v=1796566714" alt="Heart earrings" loading="lazy"></div>
+        <small>Silver</small><h3>Heart Earrings</h3><b>$13</b>
+      </a>
+      <a class="pcard" href="#contact">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-59.jpg?v=1796566714" alt="Trending bracelet" loading="lazy"></div>
+        <small>Silver</small><h3>Trending Bracelet</h3><b>$27</b>
+      </a>
+      <a class="pcard" href="#contact">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-57.jpg?v=1796566714" alt="Silver necklaces" loading="lazy"></div>
+        <small>Necklaces</small><h3>Silver Necklaces</h3><b>Ask in the shop</b>
+      </a>
+      <a class="pcard" href="#contact">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-55.jpg?v=1796566714" alt="Watches" loading="lazy"></div>
+        <small>Watches</small><h3>Watches</h3><b>Ask in the shop</b>
+      </a>
+      <a class="pcard" href="#contact">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-53.jpg?v=1796566714" alt="Gift ideas" loading="lazy"></div>
+        <small>Gifts</small><h3>Gift Ideas</h3><b>Ask in the shop</b>
+      </a>
+    </div>
+    <p class="rail-note">Prices come from a public listing and may have changed. Ask in the shop or on Instagram for current prices.</p>
+  </div>
+</section>
+
+<!-- Two large tiles -->
+<section class="tiles-section">
+  <div class="wrap">
+    <div class="tiles">
+      <a class="tile" href="#types">
+        <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-57.jpg?v=1796566714" alt="Silver jewelry" loading="lazy">
+        <h2>Silver Jewelry</h2>
+        <span class="btn btn-light">Explore Pieces</span>
+      </a>
+      <a class="tile" href="#about">
+        <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-53.jpg?v=1796566714" alt="Gifts" loading="lazy">
+        <h2>Find a Gift</h2>
+        <span class="btn btn-light">See How We Help</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Made around you -->
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>Made Around You</h2>
+    <p class="lead">Made around you, because every piece should feel like it was chosen for you. A small shop with a personal touch.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-53.jpg?v=1796566714" alt="Choose your piece" loading="lazy"></div>
+        <span class="num">01</span>
+        <h3>Choose your piece</h3>
+        <p>Browse earrings, bracelets, necklaces and watches, or ask our seller to show you what is new.</p>
+        <a class="link-arrow" href="#bestsellers">See the pieces</a>
+      </div>
+      <div class="step">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-49.jpg?v=1796566724" alt="Try it on" loading="lazy"></div>
+        <span class="num">02</span>
+        <h3>Try it on</h3>
+        <p>Come to the shop, try pieces on in person and get honest advice on what suits you.</p>
+        <a class="link-arrow" href="#contact">Visit the shop</a>
+      </div>
+      <div class="step">
+        <div class="pic"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-59.jpg?v=1796566714" alt="Make it a gift" loading="lazy"></div>
+        <span class="num">03</span>
+        <h3>Make it a gift</h3>
+        <p>Ready-to-give presents for birthdays, anniversaries or just because.</p>
+        <a class="link-arrow" href="tel:+37441565544">Ask about gifts</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Full-width photo band -->
+<section class="band">
+  <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-57.jpg?v=1796566714" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>A gift, chosen with you.</h2>
+    <p>Not sure what suits the person you are buying for? Come in, tell us about them, and we will help you find something they will wear for years.</p>
+    <a class="btn btn-light" href="tel:+37441565544">Speak with our seller</a>
+  </div>
+</section>
+
+<!-- Shop by piece -->
+<section id="types">
+  <div class="wrap">
+    <div class="sec-head"><h2>Shop by Piece</h2></div>
+    <div class="types">
+      <a class="shape" href="#contact"><div class="dot"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-02.jpg?v=1796566714" alt="" loading="lazy"></div><span>Earrings</span></a>
+      <a class="shape" href="#contact"><div class="dot"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-59.jpg?v=1796566714" alt="" loading="lazy"></div><span>Bracelets</span></a>
+      <a class="shape" href="#contact"><div class="dot"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-57.jpg?v=1796566714" alt="" loading="lazy"></div><span>Necklaces</span></a>
+      <a class="shape" href="#contact"><div class="dot"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-55.jpg?v=1796566714" alt="" loading="lazy"></div><span>Watches</span></a>
+      <a class="shape" href="#contact"><div class="dot"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-04.jpg?v=1796566704" alt="" loading="lazy"></div><span>Silver</span></a>
+      <a class="shape" href="#contact"><div class="dot"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-53.jpg?v=1796566714" alt="" loading="lazy"></div><span>Gifts</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery: 3D circle carousel -->
 <section class="gallery" id="gallery">
   <div class="wrap">
     <header>
@@ -581,30 +642,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     </header>
     <div class="scene">
       <div class="ring3d">
-        <div class="card3d" style="--i:0">
-          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-04.jpg?v=1796566704" alt="Titernik jewelry piece 1" loading="lazy">
-        </div>
-        <div class="card3d" style="--i:1">
-          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-08.jpg?v=1796566704" alt="Titernik jewelry piece 2" loading="lazy">
-        </div>
-        <div class="card3d" style="--i:2">
-          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-02.jpg?v=1796566714" alt="Titernik jewelry piece 3" loading="lazy">
-        </div>
-        <div class="card3d" style="--i:3">
-          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-59.jpg?v=1796566714" alt="Titernik jewelry piece 4" loading="lazy">
-        </div>
-        <div class="card3d" style="--i:4">
-          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-57.jpg?v=1796566714" alt="Titernik jewelry piece 5" loading="lazy">
-        </div>
-        <div class="card3d" style="--i:5">
-          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-55.jpg?v=1796566714" alt="Titernik jewelry piece 6" loading="lazy">
-        </div>
-        <div class="card3d" style="--i:6">
-          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-53.jpg?v=1796566714" alt="Titernik jewelry piece 7" loading="lazy">
-        </div>
-        <div class="card3d" style="--i:7">
-          <img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-49.jpg?v=1796566724" alt="Titernik jewelry piece 8" loading="lazy">
-        </div>
+        <div class="card3d" style="--i:0"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-04.jpg?v=1796566704" alt="Titernik jewelry piece 1" loading="lazy"></div>
+        <div class="card3d" style="--i:1"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-08.jpg?v=1796566704" alt="Titernik jewelry piece 2" loading="lazy"></div>
+        <div class="card3d" style="--i:2"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-02.jpg?v=1796566714" alt="Titernik jewelry piece 3" loading="lazy"></div>
+        <div class="card3d" style="--i:3"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-59.jpg?v=1796566714" alt="Titernik jewelry piece 4" loading="lazy"></div>
+        <div class="card3d" style="--i:4"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-57.jpg?v=1796566714" alt="Titernik jewelry piece 5" loading="lazy"></div>
+        <div class="card3d" style="--i:5"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-55.jpg?v=1796566714" alt="Titernik jewelry piece 6" loading="lazy"></div>
+        <div class="card3d" style="--i:6"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-53.jpg?v=1796566714" alt="Titernik jewelry piece 7" loading="lazy"></div>
+        <div class="card3d" style="--i:7"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-49.jpg?v=1796566724" alt="Titernik jewelry piece 8" loading="lazy"></div>
       </div>
     </div>
     <div class="scene-quote" aria-hidden="true">
@@ -613,66 +658,42 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   </div>
 </section>
 
-<section class="about" id="about">
+<!-- Our craft, your story -->
+<section class="craft" id="craft">
   <div class="wrap">
-    <h2>A small shop with a personal touch.</h2>
-    <div>
-      <p>Titernik Accessorize is a jewelry and accessories shop in the center of Yerevan. We focus on silver jewelry that is easy to wear every day, and on gifts that feel thoughtful.</p>
-      <p>Our selection is small on purpose, so every piece is chosen with care. When you visit, our team will gladly help you find the right one.</p>
-      <div class="facts">
-        <div><strong>Silver</strong><span>jewelry and accessories</span></div>
-        <div><strong>Gifts</strong><span>for every occasion</span></div>
-        <div><strong>Yerevan</strong><span>Tumanyan Street</span></div>
-      </div>
+    <h2>Our Craft, Your Story</h2>
+    <p>Small pieces, worn every day, and moments worth sharing. Explore our latest arrivals on Instagram.</p>
+    <div class="craft-row">
+      <a href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-08.jpg?v=1796566704" alt="Titernik on Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-21-02.jpg?v=1796566714" alt="Titernik on Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-55.jpg?v=1796566714" alt="Titernik on Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-53.jpg?v=1796566714" alt="Titernik on Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/1028/9014/4058/files/photo_2026-12-06_06-20-49.jpg?v=1796566724" alt="Titernik on Instagram" loading="lazy"></a>
     </div>
+    <a class="btn btn-primary" href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener">Follow us on Instagram</a>
   </div>
 </section>
 
-<section class="features" id="features">
-  <div class="wrap">
-    <header>
-      <h2>Why choose Titernik</h2>
-      <p>Simple, beautiful pieces and friendly service, all in one place.</p>
-    </header>
-    <div class="grid">
-      <article class="card"><div class="icon i-ring"></div><h3>Silver jewelry</h3><p>Elegant silver pieces designed for daily wear and special moments.</p></article>
-      <article class="card"><div class="icon i-diamond"></div><h3>Wide range</h3><p>Earrings, bracelets, necklaces and watches, so you can complete a whole look.</p></article>
-      <article class="card"><div class="icon i-star"></div><h3>Ready-to-give gifts</h3><p>Find a present for birthdays, anniversaries or just because.</p></article>
-      <article class="card"><div class="icon i-ring"></div><h3>Accessible prices</h3><p>Beautiful accessories that fit comfortably into your budget.</p></article>
-      <article class="card"><div class="icon i-diamond"></div><h3>Friendly help</h3><p>Not sure what suits you? Our seller is happy to guide your choice.</p></article>
-      <article class="card"><div class="icon i-star"></div><h3>Central location</h3><p>Find us on Tumanyan Street, a short walk from Republic Square.</p></article>
-    </div>
+<!-- Values strip -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Silver Jewelry</span><span>✦</span><span>Gifts for Every Occasion</span><span>✦</span><span>Friendly Advice</span><span>✦</span><span>Central Yerevan</span><span>✦</span>
+    <span>Silver Jewelry</span><span>✦</span><span>Gifts for Every Occasion</span><span>✦</span><span>Friendly Advice</span><span>✦</span><span>Central Yerevan</span><span>✦</span>
+    <span>Silver Jewelry</span><span>✦</span><span>Gifts for Every Occasion</span><span>✦</span><span>Friendly Advice</span><span>✦</span><span>Central Yerevan</span><span>✦</span>
+    <span>Silver Jewelry</span><span>✦</span><span>Gifts for Every Occasion</span><span>✦</span><span>Friendly Advice</span><span>✦</span><span>Central Yerevan</span><span>✦</span>
+    <span>Silver Jewelry</span><span>✦</span><span>Gifts for Every Occasion</span><span>✦</span><span>Friendly Advice</span><span>✦</span><span>Central Yerevan</span><span>✦</span>
+    <span>Silver Jewelry</span><span>✦</span><span>Gifts for Every Occasion</span><span>✦</span><span>Friendly Advice</span><span>✦</span><span>Central Yerevan</span><span>✦</span>
   </div>
-</section>
+</div>
 
-<!-- Instagram CTA Section -->
-<section class="instagram-cta" id="instagram">
-  <div class="wrap">
-    <a href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener">
-      <div class="ig-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-        </svg>
-      </div>
-      <h2>Check out the full range</h2>
-      <p>Check out the full range by visiting our Instagram page.</p>
-      <span class="ig-link">
-        @titernik_accessories
-        <span class="arrow">→</span>
-      </span>
-    </a>
-  </div>
-</section>
-
+<!-- Contact -->
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
       <h2>Come and say hello.</h2>
       <p>Visit the shop, call us, or send a message on social media. We are happy to answer questions and help you choose.</p>
       <a class="btn btn-primary" href="tel:+37441565544">Call the shop</a>
-      <a class="btn btn-outline" style="border-color:#fff;color:#fff" href="mailto:hello@titernik.com">Send an email</a>
+      <a class="btn btn-ghost" href="mailto:hello@titernik.com">Send an email</a>
     </div>
     <div class="info">
       <div><small>Email</small><a href="mailto:hello@titernik.com">hello@titernik.com</a></div>
@@ -684,64 +705,83 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   </div>
 </section>
 
+<!-- Footer -->
 <footer>
   <div class="wrap">
-    <span>Titernik Accessorize, Yerevan</span>
-    <span>© 2026 Titernik Accessorize</span>
+    <div class="fgrid">
+      <div>
+        <div class="flogo">TITERNIK</div>
+        <p>Good things, worth wearing. Silver jewelry and gifts in the heart of Yerevan.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#bestsellers">Bestsellers</a>
+        <a href="#types">Shop by piece</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">Our story</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="https://www.instagram.com/titernik_accessories" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/titernikaccessorize" target="_blank" rel="noopener">Facebook</a>
+        <a href="tel:+37441565544">+374 41 565544</a>
+      </div>
+      <div>
+        <h4>Stay inspired</h4>
+        <p>Sign up for new arrivals, gift ideas and shop news.</p>
+        <form class="news" action="mailto:hello@titernik.com" method="post" enctype="text/plain">
+          <input type="email" name="email" placeholder="Email address" aria-label="Email address" required>
+          <button type="submit">Sign up</button>
+        </form>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 Titernik Accessorize. All rights reserved.</span>
+      <span>Tumanyan St 38, Yerevan</span>
+    </div>
   </div>
 </footer>
 
 <script>
-const butterfly = document.getElementById('butterflyCursor');
-let mouseX = 0, mouseY = 0;
-let butterflyX = 0, butterflyY = 0;
-let currentScale = 1;
-let targetScale = 1;
+/* Menu: transparent over the hero photo, pink once you scroll */
+const nav = document.getElementById('nav');
+function updateNav() { nav.classList.toggle('at-top', window.scrollY < 40); }
+updateNav();
+window.addEventListener('scroll', updateNav, { passive: true });
 
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-});
+/* Butterfly cursor (mouse devices only) */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const butterfly = document.getElementById('butterflyCursor');
+  document.documentElement.classList.add('bf-on');
+  let mouseX = 0, mouseY = 0, bx = 0, by = 0, scale = 1, targetScale = 1;
 
-const interactiveElements = document.querySelectorAll('a, .btn, .card, .card3d');
-interactiveElements.forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    targetScale = 1.8;
-    butterfly.classList.add('hovering');
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    butterfly.style.opacity = '1';
   });
-  el.addEventListener('mouseleave', () => {
-    targetScale = 1;
-    butterfly.classList.remove('hovering');
+
+  document.querySelectorAll('a, .btn, .card3d, button, input').forEach(el => {
+    el.addEventListener('mouseenter', () => { targetScale = 1.8; butterfly.classList.add('hovering'); });
+    el.addEventListener('mouseleave', () => { targetScale = 1; butterfly.classList.remove('hovering'); });
   });
-});
 
-function animateButterfly() {
-  const dx = mouseX - butterflyX;
-  const dy = mouseY - butterflyY;
-  const ease = 0.15;
+  (function animate() {
+    const dx = mouseX - bx, dy = mouseY - by;
+    bx += dx * 0.15; by += dy * 0.15;
+    scale += (targetScale - scale) * 0.18;
+    butterfly.style.left = (bx - 20) + 'px';
+    butterfly.style.top = (by - 20) + 'px';
+    let angle = 0;
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+      angle = Math.max(-30, Math.min(30, Math.atan2(dy, dx) * (180 / Math.PI) * 0.3));
+    }
+    butterfly.style.transform = `rotate(${angle}deg) scale(${scale})`;
+    requestAnimationFrame(animate);
+  })();
 
-  butterflyX += dx * ease;
-  butterflyY += dy * ease;
-
-  currentScale += (targetScale - currentScale) * 0.18;
-
-  butterfly.style.left = (butterflyX - 20) + 'px';
-  butterfly.style.top = (butterflyY - 20) + 'px';
-
-  let angle = 0;
-  if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
-    const moveAngle = Math.atan2(dy, dx) * (180 / Math.PI);
-    angle = Math.max(-30, Math.min(30, moveAngle * 0.3));
-  }
-
-  butterfly.style.transform = `rotate(${angle}deg) scale(${currentScale})`;
-  requestAnimationFrame(animateButterfly);
+  document.addEventListener('mouseleave', () => { butterfly.style.opacity = '0'; });
+  document.addEventListener('mouseenter', () => { butterfly.style.opacity = '1'; });
 }
-
-animateButterfly();
-
-document.addEventListener('mouseleave', () => { butterfly.style.opacity = '0'; });
-document.addEventListener('mouseenter', () => { butterfly.style.opacity = '1'; });
 </script>
 
 </body>
